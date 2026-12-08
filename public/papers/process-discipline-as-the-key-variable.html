@@ -8,21 +8,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://adamzacharywasserman.com/papers/process-discipline-as-the-key-variable.html">
 
-<!--
-  Highwire Press citation tags. These are what Google Scholar requires to
-  recognise a page as a scholarly article: title, first author, publication
-  year, and a link to a PDF whose text is extractable. Everything else on this
-  page is for humans.
-
-  This page exists because the Zenodo deposit of the same paper is served with
-  a robots directive suppressing indexing while the account is unverified,
-  which has kept it out of Google and Google Scholar since April 2026.
-  Self-hosting removes the gatekeeper: no verification, no affiliation test,
-  no queue. The directive is described rather than quoted here on purpose: a
-  crawler that scans for the literal string instead of parsing the document
-  would otherwise read this page as suppressed too, which is exactly what a
-  regex-based checker did on 2026-08-15.
--->
+<!-- Highwire Press citation metadata -->
 <meta name="citation_title" content="Process Discipline as the Key Variable in AI-Assisted Enterprise Software Development: A Natural Experiment">
 <meta name="citation_author" content="Wasserman, Adam Zachary">
 <meta name="citation_author_institution" content="Open Honest Foundation">
@@ -98,7 +84,7 @@
 
 <p>The complete paper follows. It is identical to the deposited PDF; the PDF is the version of record and carries the figures at full resolution.</p>
 
-<p><strong>Adam Wasserman</strong> CTO, Buckler</p>
+<p><strong>Adam Zachary Wasserman</strong>, CTO, Buckler</p>
 <p>March 2026</p>
 <hr />
 <h2 id="pd-abstract">Abstract</h2>
@@ -110,8 +96,8 @@
 <p><strong>Keywords:</strong> AI-assisted software development, software development lifecycle, process discipline, natural experiment, enterprise software quality, function point analysis</p>
 <hr />
 <figure>
-<embed src="/papers/figures/process-discipline/fp-comparison.png" />
-<figcaption aria-hidden="true">Software Productivity: Industry Benchmarks vs. Structured AI-Assisted Development</figcaption>
+<img src="/papers/figures/process-discipline/fp-comparison.png" alt="Software Productivity: Industry Benchmarks vs. Structured AI-Assisted Development">
+<figcaption>Software Productivity: Industry Benchmarks vs. Structured AI-Assisted Development</figcaption>
 </figure>
 <h2 id="pd-introduction">1. Introduction</h2>
 <p>AI coding assistants have been widely available since late 2022. The question of whether they make developers faster, slower, or simply different is not settled. The published evidence is contradictory, and the contradictions are informative.</p>
@@ -144,14 +130,29 @@
 <p>Both developers used AI coding assistants throughout both conditions. The AI tools and team composition are the controlled variables. The programming language is not: the structured condition used Python/FastAPI following a specified architecture (Honest Code framework, HTMX for frontend); the unstructured condition used React (TypeScript/JavaScript). This divergence is itself a data point: without architectural specification, the AI assistants defaulted to React, the framework most represented in their training data.</p>
 <h3 id="pd-the-independent-variable-process-authority">3.2 The Independent Variable: Process Authority</h3>
 <p>The independent variable is not “structured process vs. no process” in the abstract. It is who controlled the development process.</p>
-<p><strong>Condition 1 (structured SDLC):</strong> The development process was designed and controlled by the technical architect (Developer A). The process comprised: - Written functional specifications before implementation - Behavioral test definitions (BDD) before code - Test-first implementation - Architectural review of AI-generated output in real time - Selective sampling and targeted questioning of generated code - Pre-commit hooks enforcing formatting, linting, template validation, and automated test execution - 13 automated quality pipelines</p>
+<p><strong>Condition 1 (structured SDLC):</strong> The development process was designed and controlled by the technical architect (Developer A). The process comprised:</p>
+<ul>
+<li>Written functional specifications before implementation</li>
+<li>Behavioral test definitions (BDD) before code</li>
+<li>Test-first implementation</li>
+<li>Architectural review of AI-generated output in real time</li>
+<li>Selective sampling and targeted questioning of generated code</li>
+<li>Pre-commit hooks enforcing formatting, linting, template validation, and automated test execution</li>
+<li>13 automated quality pipelines</li>
+</ul>
 <p><strong>Condition 2 (business-directed process):</strong> Organizational authority over the development process shifted from the technical architect to non-technical stakeholders. Business priorities (demo readiness, feature delivery timelines, stakeholder presentations) determined what was built and how. The structured SDLC constraints were not applied. The same developers used the same AI tools without the specification, testing, review, and quality-gate requirements.</p>
 <p>This shift was not a decision by the developers to skip process. It was an organizational decision imposed by stakeholders prioritizing business deliverables over technical process. This distinction matters for experimental design: it eliminates self-selection bias. The developers did not choose the unstructured condition. It was imposed on them.</p>
 <h3 id="pd-the-dependent-variables">3.3 The Dependent Variables</h3>
 <p>Enterprise software quality was measured across 18 dimensions that cover the criteria bank technology assessors use, derived from: SOC 2 Trust Services Criteria, NIST SP 800-53, OWASP ASVS, DORA metrics, CIS Benchmarks, and CNCF best practices. Each dimension was assessed against the minimum threshold a bank auditor or technology risk committee would apply.</p>
 <p>The 18 dimensions span security architecture (entitlements, authentication, inter-service security), data architecture (multi-tenancy), compliance engineering (audit infrastructure), operational security (rate limiting, configuration and secrets management), performance engineering (caching), operations (notifications), DevOps (CI/CD), infrastructure (containerization), software architecture (dependency injection, pattern sophistication, architectural philosophy), governance (live documentation), process engineering (SDLC with AI safeguards), lifecycle management (tech debt management), and software development (UX/accessibility).</p>
 <p>These dimensions were validated by reverse-mapping against three frameworks banks use during vendor assessments: the Shared Assessments SIG Questionnaire (21 risk domains, 1,936 questions), the FFIEC IT Examination Handbook (11 booklets), and OSFI B-13 Technology and Cyber Risk Management (3 domains, 17 principles). Every application-level examination area in all three frameworks maps to at least one of the 18 dimensions.</p>
-<p>Productivity was measured in function points per FTE-month using three independent estimation methods plus a verified lower bound: 1. Lines of code backfiring using Capers Jones language-specific ratios (+/- 30% variance) 2. Feature/screen counting using IFPUG heuristics 3. Commit cadence as a consistency proxy 4. BDD scenario inventory as a verified floor (no estimation required)</p>
+<p>Productivity was measured in function points per FTE-month using three independent estimation methods plus a verified lower bound:</p>
+<ol type="1">
+<li>Lines of code backfiring using Capers Jones language-specific ratios (+/- 30% variance)</li>
+<li>Feature/screen counting using IFPUG heuristics</li>
+<li>Commit cadence as a consistency proxy</li>
+<li>BDD scenario inventory as a verified floor (no estimation required)</li>
+</ol>
 <h3 id="pd-the-two-natural-experiments">3.4 The Two Natural Experiments</h3>
 <p><strong>Experiment 1: Application A vs. Application B.</strong> Both applications target the same domain (Canadian financial services). Application A was built under Condition 1 (structured SDLC) in Python/FastAPI. Application B was built under Condition 2 (business-directed process) in React. The team and tools were constant; the technology stack diverged as a consequence of the process change.</p>
 <p><strong>Experiment 2: Codebase C before and after SDLC introduction.</strong> Developer B was the sole contributor to a third codebase (an identity and access management service). The early commit history shows code produced without the structured SDLC. The later commit history shows the same developer, on the same codebase, after the structured SDLC was introduced by Developer A. The quality transition is visible in the commit record: 175,881 lines of AI-generated bloat were eliminated in a single month during the transition, replaced by properly structured code with organized test suites, cryptographic authentication, and containerized deployment.</p>

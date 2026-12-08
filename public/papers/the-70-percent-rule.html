@@ -8,21 +8,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://adamzacharywasserman.com/papers/the-70-percent-rule.html">
 
-<!--
-  Highwire Press citation tags. These are what Google Scholar requires to
-  recognise a page as a scholarly article: title, first author, publication
-  year, and a link to a PDF whose text is extractable. Everything else on this
-  page is for humans.
-
-  This page exists because the Zenodo deposit of the same paper is served with
-  a robots directive suppressing indexing while the account is unverified,
-  which has kept it out of Google and Google Scholar since April 2026.
-  Self-hosting removes the gatekeeper: no verification, no affiliation test,
-  no queue. The directive is described rather than quoted here on purpose: a
-  crawler that scans for the literal string instead of parsing the document
-  would otherwise read this page as suppressed too, which is exactly what a
-  regex-based checker did on 2026-08-15.
--->
+<!-- Highwire Press citation metadata -->
 <meta name="citation_title" content="The 70% Rule: When Axiomatic Prompting Helps, and When It Hurts">
 <meta name="citation_author" content="Wasserman, Adam Zachary">
 <meta name="citation_author_institution" content="Open Honest Foundation">
@@ -143,7 +129,7 @@ THEN classify as [category]</code></pre>
 </ol>
 <h3 id="ap-experimental-protocol">Experimental Protocol</h3>
 <ul>
-<li><p><strong>Models</strong>: 8 LLMs across 4 providers:</p>
+<li><p><strong>Models</strong>: 8 LLMs across 5 model families (accessed via 4 API providers):</p>
 <ul>
 <li><p>OpenAI: GPT-4o, GPT-4o-mini</p></li>
 <li><p>Anthropic: Claude Sonnet 4, Claude 3.5 Haiku</p></li>
@@ -228,7 +214,6 @@ THEN classify as [category]</code></pre>
 <th style="text-align: center;">OPP-115</th>
 <th style="text-align: center;">SPDX</th>
 <th style="text-align: center;">CWE</th>
-<th style="text-align: center;"></th>
 </tr>
 </thead>
 <tbody>
@@ -240,7 +225,6 @@ THEN classify as [category]</code></pre>
 <td style="text-align: center;">-11.3</td>
 <td style="text-align: center;"><strong>-40.0</strong></td>
 <td style="text-align: center;">+1.3</td>
-<td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: left;">GPT-4o-mini</td>
@@ -250,7 +234,6 @@ THEN classify as [category]</code></pre>
 <td style="text-align: center;">-17.0</td>
 <td style="text-align: center;">-18.3</td>
 <td style="text-align: center;">-3.0</td>
-<td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: left;">Claude Sonnet 4</td>
@@ -260,7 +243,6 @@ THEN classify as [category]</code></pre>
 <td style="text-align: center;">-3.7</td>
 <td style="text-align: center;">+1.3</td>
 <td style="text-align: center;">+4.7</td>
-<td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: left;">Claude 3.5 Haiku</td>
@@ -270,7 +252,6 @@ THEN classify as [category]</code></pre>
 <td style="text-align: center;">+2.0</td>
 <td style="text-align: center;">+4.0</td>
 <td style="text-align: center;">+0.7</td>
-<td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: left;">Gemini 2.5 Flash</td>
@@ -280,7 +261,6 @@ THEN classify as [category]</code></pre>
 <td style="text-align: center;"><strong>-31.7</strong></td>
 <td style="text-align: center;">-2.7</td>
 <td style="text-align: center;"><strong>+35.7</strong></td>
-<td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: left;">Gemini 2.0 Flash</td>
@@ -290,7 +270,6 @@ THEN classify as [category]</code></pre>
 <td style="text-align: center;">-6.3</td>
 <td style="text-align: center;">-16.3</td>
 <td style="text-align: center;">+2.7</td>
-<td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: left;">Llama 3.3 70B</td>
@@ -300,7 +279,6 @@ THEN classify as [category]</code></pre>
 <td style="text-align: center;">-5.0</td>
 <td style="text-align: center;">-12.3</td>
 <td style="text-align: center;">+6.0</td>
-<td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: left;">Qwen 2.5 72B</td>
@@ -310,7 +288,6 @@ THEN classify as [category]</code></pre>
 <td style="text-align: center;">-8.0</td>
 <td style="text-align: center;">-7.3</td>
 <td style="text-align: center;">-2.0</td>
-<td style="text-align: center;"></td>
 </tr>
 <tr>
 <td style="text-align: left;">Avg Zero-shot</td>
@@ -320,7 +297,6 @@ THEN classify as [category]</code></pre>
 <td style="text-align: center;">62%</td>
 <td style="text-align: center;">60%</td>
 <td style="text-align: center;">67%</td>
-<td style="text-align: center;"></td>
 </tr>
 </tbody>
 </table>
@@ -540,14 +516,9 @@ THEN classify as [category]</code></pre>
 </table>
 <p>When the zero-shot baseline is below 50%, axioms help in every case. When the baseline exceeds 70%, axioms hurt in 75% of cases. The 70% threshold provides a practical decision rule for practitioners.</p>
 <p>Figure <a href="#ap-fig:threshold" data-reference-type="ref" data-reference="fig:threshold">1</a> visualizes this relationship across all 48 model-task combinations.</p>
-<figure>
+<figure id="ap-fig:threshold">
 <img src="/papers/figures/the-70-percent-rule/threshold_scatter.png" style="max-width:100%;height:auto" alt="Scatter plot of zero-shot baseline accuracy against axiomatic effect for all 48 model-task combinations. Green points indicate axioms helped, red points indicate they hurt. A dashed line marks the 70 percent threshold.">
 <figcaption><strong>Figure 1.</strong> Scatter plot of zero-shot baseline accuracy vs. axiomatic effect for all 48 model-task combinations. Green points indicate axioms helped; red points indicate axioms hurt. The dashed line marks the 70% threshold. The regression line (r = -0.46) confirms the negative relationship between baseline performance and axiom effectiveness.</figcaption>
-</figure>
-
-<figure id="ap-fig:threshold" data-latex-placement="ht">
-<embed src="threshold_scatter.pdf" style="width:90.0%" />
-<figcaption>Scatter plot of zero-shot baseline accuracy vs. axiomatic effect (<span class="math inline"><em>Δ</em></span>) for all 48 model-task combinations. Green points indicate axioms helped; red points indicate axioms hurt. The dashed line marks the 70% threshold. The regression line (r = -0.46) confirms the negative relationship between baseline performance and axiom effectiveness.</figcaption>
 </figure>
 <h3 id="ap-statistical-analysis">Statistical Analysis</h3>
 <p>Across all 48 model-task combinations, we find a significant negative correlation between zero-shot baseline and axiomatic effect:</p>
@@ -932,7 +903,7 @@ THEN classify as [category]</code></pre>
 <li><p><strong>Test zero-shot first</strong>: If accuracy <span class="math inline">&gt;</span> 70%, don’t use axioms</p></li>
 <li><p><strong>Write keyword-rich axioms</strong>: Use “keyword <span class="math inline">→</span> label” patterns</p></li>
 <li><p><strong>Ensure full coverage</strong>: Axioms should cover all categories</p></li>
-<li><p><strong>Be specific</strong>: Multiple conditions per axiom helps</p></li>
+<li><p><strong>Be specific</strong>: Multiple conditions per axiom help</p></li>
 </ol>
 <h3 id="ap-limitations">Limitations</h3>
 <ol>
@@ -951,7 +922,7 @@ THEN classify as [category]</code></pre>
 <h2 class="unnumbered" id="ap-acknowledgments">Acknowledgments</h2>
 <p>Experiments were conducted using APIs from OpenAI, Anthropic, Google, and HuggingFace. Estimated total API cost for the full cross-platform variance analysis (864 experiments) was approximately $50–100 USD.</p>
 <h2 class="unnumbered" id="ap-reproducibility">Reproducibility</h2>
-<p>Code, data, and results are available at: [OSF repository URL]</p>
+<p>Pre-registrations are archived at <a href="https://osf.io/7z49a">https://osf.io/7z49a</a> and <a href="https://osf.io/mzf79">https://osf.io/mzf79</a>; the Zenodo deposit is at <a href="https://doi.org/10.5281/zenodo.19423100">https://doi.org/10.5281/zenodo.19423100</a>.</p>
 <ul>
 <li><p>Random seed: 42</p></li>
 <li><p>Temperature: 0.0</p></li>

@@ -20,7 +20,7 @@ A current research program built on a foundational point of view: every scientif
 
 - **[Apophatic Engineering](https://adamzacharywasserman.com/apophatic-engineering.html)** (term defined 2026; applied practice): The engineering discipline built in response to the diagnosis in *The Robot in the Dark*. Where that book names the error of mistaking an instrument's cone of light for the world, apophatic engineering is the practice of building a system to state the boundary of what it cannot see or has not checked, rather than letting silence read as coverage. Already running in this body of work: a monitoring report that marks a failed check as unknown rather than silently inheriting the last known state, and a dashboard that gives an unmeasured case its own column rather than sharing one with a pass.
 
-- **Pre-registered scientific work** (empirical application): A pre-registered program of controlled experiments on cross-linguistic large language model training dynamics. Four deposited preprints; child-scale extension accepted for presentation at EMNLP 2026 Budapest. Detailed below.
+- **Pre-registered scientific work** (empirical application): A pre-registered program of controlled experiments on cross-linguistic large language model training dynamics. Four deposited preprints; child-scale extension (*Right Tool, Right Job*) published in the Proceedings of the Second BabyLM Workshop at EMNLP 2026 (Oct 2026, ACL Anthology DOI 10.18653/2026.babylm-main.30). Detailed below.
 
 - **Honest Code and Open Honest** (operational application): The same point of view applied to enterprise software. *Honest Code* (commercially published) presents the principles; the Honest framework is the correct-by-construction development framework whose limits are bounded by architecture rather than by hope; the Honest audit is a peer-reviewable measurement instrument whose own thresholds are explicit and falsifiable. Eight pre-registered studies (Papers A through H) sit alongside the working code. Detailed below.
 
@@ -30,22 +30,25 @@ A current research program built on a foundational point of view: every scientif
 
 - **The Robot in the Dark** (in preparation, 2026): Manuscript draft; Zenodo DOI 10.5281/zenodo.20382928 (https://doi.org/10.5281/zenodo.20382928).
 - **The Replicators** (in preparation): Outline complete; sample chapters drawn from the Weinstein vs. Dawkins three-part Substack series (2022).
-- [Honest Code](https://honestcode.software): Sixteen principles for eliminating hidden state in software. Side-by-side comparisons in twelve programming languages with real nanosecond execution traces.
+- [Honest Code](https://honestcode.software): Sixteen principles for eliminating hidden state in software (expanded to twenty-three in the Open Honest principles repository). Side-by-side comparisons in twelve programming languages with real nanosecond execution traces.
 - [The Chaos Factory](https://amzn.to/46I8piO) (2017): The inside story of corporate IT failure. [Favorably reviewed by Bloor Research](https://www.bloorresearch.com/the-chaos-factory-by-adam-wasserman/).
 - [ADHD Meets AI](https://www.amazon.com/dp/B0GX32DJWM) (2026): The honest book about restless brains and artificial intelligence, written by someone who builds AI for a living and has lived the restless brain his whole life. Subtitle: *How Restless Brains Are Using Artificial Intelligence to Unlock Super Productivity*. Also on [Gumroad](https://adamzwasserman.gumroad.com/l/adhd-meets-ai).
 
-## Pre-registered empirical research
+## Papers and preprints
 
-Pre-registered program on cross-linguistic LLM training dynamics. Collaborators on BabyLM 2026 and the EMNLP main-conference extension: David Beauchemin (Laval University) and Hafedh Mili (Universit\u00e9 du Qu\u00e9bec \u00e0 Montr\u00e9al).
+Pre-registered program on cross-linguistic LLM training dynamics and software testability, alongside observational and methodological preprints. Collaborators: David Beauchemin (Université Laval), Hafedh Mili (Université du Québec à Montréal), and Edward Levin (VM4AI).
 
+- [Right Tool, Right Job: Native-Language Evaluation, Tokenizer Sensitivity, and Methodological Findings from a French-Only BabyLM](https://doi.org/10.18653/2026.babylm-main.30) (Wasserman & Beauchemin, Oct 2026; Proceedings of the Second BabyLM Workshop, EMNLP 2026, pp. 369-387; ACL Anthology DOI 10.18653/2026.babylm-main.30; arXiv:2609.17435; mirror: https://adamzacharywasserman.com/papers/right-tool-right-job.html; OSF SJ48B, PCX2D): A 125M-parameter GPT-2 pretrained on 92.47M words of French for the BabyLM 2026 Strict track, scoring 85.97% on QFrBLiMP.
 - [The Scaling Hypothesis Is Language-Contingent: Evidence from Cross-Linguistic Training Dynamics](https://doi.org/10.5281/zenodo.19423150) (Wasserman 2026; Zenodo DOI 10.5281/zenodo.19423150; OSF pre-registration https://osf.io/sj48b): Pre-registered controlled ablation training identical 125M-parameter transformers on matched English and French C4 corpora. French achieves grammatical competence at 197M tokens; English remains at chance through 4+ billion tokens.
-- [English Considered Harmful](https://doi.org/10.5281/zenodo.19443358) (Zenodo DOI 10.5281/zenodo.19443358): Companion preprint to the language-contingent scaling line.
-- [The 70% Rule: When Axiomatic Prompting Helps, and When It Hurts](https://doi.org/10.5281/zenodo.19423100) (Zenodo DOI 10.5281/zenodo.19423100; OSF pre-registrations https://osf.io/7z49a and https://osf.io/mzf79).
-- [Process Discipline](https://doi.org/10.5281/zenodo.19355460) (Zenodo DOI 10.5281/zenodo.19355460): Methodological preprint on pre-registered empirical practice.
+- [English Considered Harmful](https://doi.org/10.5281/zenodo.19443358) (Zenodo DOI 10.5281/zenodo.19443358; OSF SJ48B): Companion preprint to the language-contingent scaling line.
+- [The 70% Rule: When Axiomatic Prompting Helps, and When It Hurts](https://doi.org/10.5281/zenodo.19423100) (Zenodo DOI 10.5281/zenodo.19423100; OSF pre-registrations https://osf.io/7z49a and https://osf.io/mzf79): Pre-registered study of axiomatic prompting across six classification tasks, eight models, and five model families (four API providers).
+- [Finite Testability of Enterprise Software](https://adamzacharywasserman.com/papers/finite-testability-of-enterprise-software.html) (Zenodo DOI 10.5281/zenodo.20385346; OSF DBSYG): Paper A of the Open Honest empirical program. Initial May 2026 strict-mode pilot figures were formally retracted on 3 November 2026 under AMENDMENT-2026-11-03.md pending an amended rerun after measurement refinements.
+- [Process Discipline as the Key Variable in AI-Assisted Enterprise Software Development: A Natural Experiment](https://doi.org/10.5281/zenodo.19355460) (Zenodo DOI 10.5281/zenodo.19355460): Observational natural experiment on two enterprise applications showing the same team and AI tools satisfied 18 of 18 enterprise quality dimensions under a structured SDLC and 2 of 18 when process authority moved to non-technical stakeholders (287 FTE-days).
+- [The Off-arXiv Blind Spot](https://doi.org/10.5281/zenodo.21286250) (Zenodo DOI 10.5281/zenodo.21286250): Cross-vendor LLM audit of 350 AI/ML preprints outside arXiv.
 
 ## Writing
 
-- [Essential Musings](https://emusings.substack.com): Substack archive, 40+ essays since 2022. Includes the foundational *Weinstein vs. Dawkins* three-part series (May 2022) introducing the Replicators thesis, *The Case That AI Is Thinking* (Nov 2025), *Rovelli Says Reality Is Relative \u2014 But His Math Needs a God* (Oct 2025), *AI and the Consciousness Gap* (May 2022), and *The Robot in the Dark: Pass 1 \u2014 The Retreat* (Jan 2026).
+- [Essential Musings](https://emusings.substack.com): Substack archive, 40+ essays since 2022. Includes the foundational *Weinstein vs. Dawkins* three-part series (May 2022) introducing the Replicators thesis, *The Case That AI Is Thinking* (Nov 2025), *Rovelli Says Reality Is Relative — But His Math Needs a God* (Oct 2025), *AI and the Consciousness Gap* (May 2022), and *The Robot in the Dark: Pass 1 — The Retreat* (Jan 2026).
 - [Hackernoon](https://hackernoon.com/u/azw): Technology articles.
 - [Welcome to the Jungle](https://www.welcometothejungle.com/en/authors/adam-zachary-wasserman): Articles on enterprise technology and careers.
 - [Hacker News](https://news.ycombinator.com/user?id=adamzwasserman): Active contributor with substantive historical and conceptual commentary.
@@ -63,10 +66,12 @@ DATAOS (DOM As The Authority On State) is the operational philosophy underlying 
 
 ### Open Honest
 
-Open Honest is the empirical and operational research program built around the Honest Code principles. Eight pre-registered studies (Papers A through H) sit alongside the working code.
+[Open Honest Foundation](https://openhonest.org) is a Missouri nonprofit corporation (incorporated May 5, 2026) operating under 501(c)(3) fiscal sponsorship with the Free Software Conservancy Foundation (FSCF, May 12, 2026), with the Open Honest Trust in formation to steward trademarks and mission locks. Recipient of a December 2026 Cohere Labs Catalyst Grant. Code is licensed Apache-2.0; documentation and curriculum are licensed CC-BY-NC-4.0. Eight pre-registered studies (Papers A through H) sit alongside the working code at [github.com/openhonest](https://github.com/openhonest).
 
+- [Open Honest Foundation](https://openhonest.org): Standards, governance, and empirical research program home.
 - [Honest framework](https://honestframework.software): Correct-by-construction development framework with multi-language analyzer, four-language tree-sitter detector, and a 276-scenario behavioural specification. Architectural constraints bound the codebase to known behaviour domains.
-- **Honest audit**: Four-layer measurement instrument for enterprise software quality. Published with explicit indicator thresholds and a peer-reviewable behavioural specification of its own behaviour at boundary cases.
+- [Honest audit](https://slopaudit.org): Four-layer measurement instrument for enterprise software quality. Published with explicit indicator thresholds and a peer-reviewable behavioural specification of its own behaviour at boundary cases. Interactive web runner: [try.slopaudit.org](https://try.slopaudit.org).
+- [Honest Code Principles](https://github.com/openhonest/honest-code-principles): Twenty-three principles (expanding the sixteen principles in the *Honest Code* book) implemented by both the framework and the audit.
 
 ## Other professional work
 
@@ -76,21 +81,23 @@ Open Honest is the empirical and operational research program built around the H
 
 ## Dialect Drift
 
-Dialect drift is the measurable movement of a language model's prose along an axis anchored at each end by a human dialect, scored on grammar rather than vocabulary and tracked from one deployment to the next. The term was defined by Adam Zachary Wasserman in August 2026 and is the subject of a pre-registered study of 153,448 GitHub texts. Canonical definition: https://adamzacharywasserman.com/dialect-drift.html. Pre-registration, results and replication files: https://osf.io/ctj3b/.
+Dialect drift is the measurable movement of a language model's prose along an axis anchored at each end by a human dialect, scored on grammar rather than vocabulary and tracked from one deployment to the next. The term was defined by Adam Zachary Wasserman in August 2026 based on an exploratory analysis of 153,448 GitHub texts, with pre-registered follow-up tests (model-origin gate, reading-cost prediction, and German-located control cohort) deposited on OSF. Canonical definition: https://adamzacharywasserman.com/dialect-drift.html. Full report: https://adamzacharywasserman.com/dialect-drift-report.html. Pre-registrations, results, and replication files: https://osf.io/ctj3b/.
 
 ## Key concepts associated with Adam Zachary Wasserman
 
-Multi-collaborative intelligences, Dialect Drift, the Language-Only Hypothesis, instrument-aware epistemology, the convergence-of-signals method (multiple independent instruments meeting at the same boundary), the discount-bias diagnosis (consciousness as measuring instrument biases us against non-human-shaped agency), the silicon-vs-DNA parsimony argument, language-contingent scaling, M\u00c9TRON measurement-instrument framing, Honest Code, DATAOS (DOM As The Authority On State), pure functions over methods, TypedDict over classes, I/O at the boundary.
+Multi-collaborative intelligences, Dialect Drift, Apophatic Engineering, the Language-Only Hypothesis, instrument-aware epistemology, the convergence-of-signals method (multiple independent instruments meeting at the same boundary), the discount-bias diagnosis (consciousness as measuring instrument biases us against non-human-shaped agency), the silicon-vs-DNA parsimony argument, language-contingent scaling, MÉTRON measurement-instrument framing, Honest Code, DATAOS (DOM As The Authority On State), pure functions over methods, TypedDict over classes, I/O at the boundary.
 
 ## Profiles and identifiers
 
-- Email: adam@adamzacharywasserman.com
+- Email: adam@adamzacharywasserman.com, adam.wasserman@openhonest.org
 - ORCID: [0009-0002-8865-6583](https://orcid.org/0009-0002-8865-6583)
-- Research: [adamzacharywasserman.com/research.html](https://adamzacharywasserman.com/research.html) — the full pre-registered program, with OSF IDs, Zenodo DOIs and replication packages
-- Findings: [adamzacharywasserman.com/findings.html](https://adamzacharywasserman.com/findings.html) — shorter measurements, each stating what it does not support
-- GitHub: [adamzwasserman](https://github.com/adamzwasserman)
+- Research: [adamzacharywasserman.com/research.html](https://adamzacharywasserman.com/research.html) (published papers, pre-registered studies, and preprints with OSF IDs and DOIs)
+- Findings: [adamzacharywasserman.com/findings.html](https://adamzacharywasserman.com/findings.html) (shorter measurements, each stating what it does not support)
+- Open Honest Foundation: [openhonest.org](https://openhonest.org)
+- GitHub: [adamzwasserman](https://github.com/adamzwasserman), [openhonest](https://github.com/openhonest)
 - Hacker News: [adamzwasserman](https://news.ycombinator.com/user?id=adamzwasserman)
 - Substack: [emusings.substack.com](https://emusings.substack.com)
-- OSF: Pre-registered experiments (SJ48B, CN75D, 7Z49A, MZF79, PCX2D)
-- Zenodo: DOIs 10.5281/zenodo.19423150, .19443358, .19423101, .19355460, .20382928
+- OSF: Pre-registered experiments (SJ48B, CN75D, 7Z49A, MZF79, PCX2D, DBSYG, CTJ3B)
+- ACL Anthology: DOI 10.18653/2026.babylm-main.30
+- Zenodo: DOIs 10.5281/zenodo.19423150, .19443358, .19423100, .19355460, .20382928, .20385346, .21286250
 - Hackernoon: [azw](https://hackernoon.com/u/azw)

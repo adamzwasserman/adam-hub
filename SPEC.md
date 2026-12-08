@@ -1,10 +1,10 @@
 # Adam Zachary Wasserman: Personal Hub Site
 
-## Spec v2.0 (Templeton-first rebuild)
+## Spec v2.1 (Multi-page authority hub, updated December 2026)
 
 ### Purpose
 
-A single, static personal landing page that serves as the canonical "entity page" for Adam Zachary Wasserman across AI search systems and the web. This is not a portfolio site or a resume. It is an authority hub: a machine-readable, human-presentable page that ties together all of Adam's work, writing, and research into one discoverable node.
+A static personal authority hub at `https://adamzacharywasserman.com/` serving as the canonical "entity page" for Adam Zachary Wasserman across AI search systems and the web. Originally specified as a single page (v2.0) and expanded in August 2026 into a clean multi-page hub (`index.html`, `research.html`, `findings.html`, `dialect-drift.html`, `dialect-drift-report.html`, `apophatic-engineering.html`, and self-hosted papers under `public/papers/`). This is not a portfolio site or a resume. It is an authority hub: a machine-readable, human-presentable site that ties together all of Adam Zachary Wasserman's work, writing, and research into one discoverable node.
 
 Primary audiences, in order:
 1. Foundation program officers and grant reviewers (Templeton, CS&S, Mozilla MOSS, etc.) evaluating Adam as an author and researcher.
@@ -16,12 +16,9 @@ The lead identity is **author and researcher** working on philosophy of science,
 
 ### Domain
 
-Candidates (check Namecheap availability):
-- `adamzacharywasserman.com`
-- `adamwasserman.dev`
-- `azwasserman.com`
+Canonical domain: `https://adamzacharywasserman.com/`
 
-Whatever is chosen, it becomes the canonical URL referenced in every other site's `llms.txt`, bio line, and schema markup.
+Referenced across every sibling site's `llms.txt`, bio lines, and schema markup.
 
 ### Design philosophy
 
@@ -50,7 +47,7 @@ A current research program built on a foundational point of view: every scientif
 Sub-items, in order:
 
 - **The Robot in the Dark** (foundational; manuscript in preparation): Every scientific instrument has an edge where the light runs out. The most consequential moments in science are not what happens inside the illuminated region but what happens at the boundary.
-- **Pre-registered scientific work** (empirical application): Four deposited preprints on cross-linguistic LLM training dynamics, plus the child-scale extension accepted for EMNLP 2026.
+- **Pre-registered scientific work** (empirical application): Four deposited preprints on cross-linguistic LLM training dynamics, plus the child-scale extension published in the Proceedings of the Second BabyLM Workshop at EMNLP 2026 (Oct 2026, DOI `10.18653/2026.babylm-main.30`).
 - **Honest Code and Open Honest** (operational application): Honest Code book + Honest framework + Honest audit + eight pre-registered studies.
 - **The Replicators** (metaphysical synthesis; in preparation): Many collaborative intelligences operating across substrates and time as the parsimonious account of complex emergent structure. Arises out of Robot's foundation + the empirical results + the philosophical structure (convergence-of-signals method, discount-bias diagnosis, silicon-vs-DNA parsimony argument).
 
@@ -58,7 +55,7 @@ Sub-items, in order:
 
 Each with status indicator and link where available.
 
-- **The Robot in the Dark** (in preparation): Manuscript draft, 2026; Zenodo deposit forthcoming.
+- **The Robot in the Dark** (in preparation): Manuscript draft, 2026; Zenodo Concept DOI `10.5281/zenodo.20382928`.
 - **The Replicators** (in preparation): Outline complete; sample chapters drawn from the Weinstein vs. Dawkins three-part Substack series.
 - **Honest Code** (commercially published, honestcode.software): 16 principles for eliminating hidden state. 12 languages. Nanosecond traces.
 - **The Chaos Factory** (2017): Inside story of corporate IT failure. Favorably reviewed by Bloor Research.
@@ -68,7 +65,7 @@ Each with status indicator and link where available.
 All four deposited preprints with Zenodo DOIs and OSF pre-registrations. Collaborators on BabyLM 2026 / EMNLP 2026: David Beauchemin (Laval) and Hafedh Mili (UQAM).
 
 - **The Scaling Hypothesis Is Language-Contingent** (Zenodo 10.5281/zenodo.19423150; OSF SJ48B)
-- **Right Tool, Right Job: Native-Language Evaluation, Tokenizer Sensitivity, and Methodological Findings from a French-Only BabyLM** (BabyLM 2026, accepted for presentation at EMNLP 2026 Budapest, Oct 2026)
+- **Right Tool, Right Job: Native-Language Evaluation, Tokenizer Sensitivity, and Methodological Findings from a French-Only BabyLM** (Proceedings of the Second BabyLM Workshop, EMNLP 2026, Oct 2026, pp. 369-387, DOI `10.18653/2026.babylm-main.30`)
 - **English Considered Harmful** (Zenodo 10.5281/zenodo.19443358)
 - **The 70% Rule** (Zenodo 10.5281/zenodo.19423100; OSF 7Z49A, MZF79)
 - **Process Discipline** (Zenodo 10.5281/zenodo.19355460)
@@ -96,12 +93,14 @@ Two parallel sub-groupings.
 
 multicardz is a wordmark — always lowercase 'm'.
 
-**Open Honest** (the empirical and operational research program):
+**Open Honest** (Open Honest Foundation, Missouri nonprofit incorporated May 5, 2026; FSCF 501(c)(3) fiscal sponsorship May 12, 2026; Open Honest Trust in formation):
 
 | Project | What it does | Link |
 |---------|-------------|------|
+| Open Honest Foundation | Nonprofit standards, governance, and empirical research home | openhonest.org |
 | Honest framework | Correct-by-construction development framework; multi-language analyzer; 276-scenario behavioural specification | honestframework.software |
-| Honest audit | Four-layer measurement instrument for enterprise software quality with explicit indicator thresholds | (no domain yet) |
+| Honest audit | Four-layer measurement instrument for enterprise software quality with explicit indicator thresholds | slopaudit.org / try.slopaudit.org |
+| Honest Code Principles | 23 principles (expanding the 16 in the book) | github.com/openhonest/honest-code-principles |
 
 #### 6. Other professional work
 
@@ -133,15 +132,23 @@ Two paragraphs max. Not a resume. Key facts only:
 
 ```
 adam-hub/
-  index.html          # The single page
-  style.css           # Standalone CSS, BEM + custom properties
-  llms.txt            # The llms.txt for this site
-  robots.txt          # Allow all, reference sitemap
-  sitemap.xml         # Single-URL sitemap
-  _headers            # Cache and security headers (Netlify/Render)
-  CLAUDE.md           # Project instructions for Claude Code
-  .gitignore
+  public/
+    index.html
+    research.html
+    findings.html
+    dialect-drift.html
+    dialect-drift-report.html
+    apophatic-engineering.html
+    papers/           # Self-hosted HTML + PDF mirrors
+    style.css
+    papers.css
+    llms.txt
+    robots.txt
+    sitemap.xml
+    _headers
+  CLAUDE.md
   README.md
+  SPEC.md
 ```
 
 ### llms.txt for this site
@@ -180,7 +187,7 @@ After this site is live, update the `llms.txt` on every other site to reference 
 
 ```markdown
 ## Author
-Adam Zachary Wasserman — [adamzwasserman.com](https://adamzwasserman.com)
+Adam Zachary Wasserman: [adamzacharywasserman.com](https://adamzacharywasserman.com/)
 ```
 
 Also update the `<meta>` author tags and JSON-LD on all existing sites to point `sameAs` back to the hub.

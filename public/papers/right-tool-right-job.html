@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Right Tool, Right Job: Native-Language Evaluation, Tokenizer Sensitivity, and Methodological Findings from a French-Only BabyLM</title>
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://adamzacharywasserman.com/papers/right-tool-right-job.html">
+
+<!-- Highwire Press citation metadata -->
+<meta name="citation_title" content="Right Tool, Right Job: Native-Language Evaluation, Tokenizer Sensitivity, and Methodological Findings from a French-Only BabyLM">
+<meta name="citation_author" content="Wasserman, Adam Zachary">
+<meta name="citation_author_institution" content="Open Honest Foundation">
+<meta name="citation_author" content="Beauchemin, David">
+<meta name="citation_author_institution" content="Université Laval">
+<meta name="citation_publication_date" content="2026/10">
+<meta name="citation_online_date" content="2026/10">
+<meta name="citation_conference_title" content="Second BabyLM Workshop, EMNLP 2026">
+<meta name="citation_doi" content="10.18653/2026.babylm-main.30">
+<meta name="citation_firstpage" content="369">
+<meta name="citation_lastpage" content="387">
+<meta name="citation_pdf_url" content="https://adamzacharywasserman.com/papers/right-tool-right-job.pdf">
+<meta name="citation_abstract_html_url" content="https://adamzacharywasserman.com/papers/right-tool-right-job.html">
+<meta name="citation_language" content="en">
+<meta name="citation_keywords" content="BabyLM; French; tokenizer sensitivity; native-language evaluation; cross-lingual transfer; child-scale pretraining">
+
+<meta name="description" content="A French-only 125M-parameter model trained under the BabyLM 2026 Strict track scores 85.97% on a native Quebec-French grammar benchmark, above the best native benchmark score posted by any English, Dutch, or Chinese entry. Published in the Proceedings of the Second BabyLM Workshop, EMNLP 2026, Budapest.">
+<meta name="author" content="Adam Zachary Wasserman">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Right Tool, Right Job">
+<meta property="og:description" content="A French-only 125M-parameter model trained under the BabyLM 2026 Strict track scores 85.97% on a native Quebec-French grammar benchmark, above the best native benchmark score posted by any English, Dutch, or Chinese entry.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Right Tool, Right Job">
+<meta name="twitter:description" content="A French-only 125M-parameter model trained under the BabyLM 2026 Strict track scores 85.97% on a native Quebec-French grammar benchmark, above the best native benchmark score posted by any English, Dutch, or Chinese entry.">
+<meta property="og:image" content="https://adamzacharywasserman.com/og-image.png">
+<meta name="twitter:image" content="https://adamzacharywasserman.com/og-image.png">
+<meta property="og:url" content="https://adamzacharywasserman.com/papers/right-tool-right-job.html">
+<link rel="alternate" type="application/pdf" href="/papers/right-tool-right-job.pdf">
+<link rel="stylesheet" href="/papers.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ScholarlyArticle",
+  "headline": "Right Tool, Right Job: Native-Language Evaluation, Tokenizer Sensitivity, and Methodological Findings from a French-Only BabyLM",
+  "author": [
+    {
+      "@type": "Person",
+      "name": "Adam Zachary Wasserman",
+      "@id": "https://adamzacharywasserman.com/#person",
+      "identifier": "https://orcid.org/0009-0002-8865-6583"
+    },
+    {
+      "@type": "Person",
+      "name": "David Beauchemin",
+      "affiliation": "Université Laval"
+    }
+  ],
+  "datePublished": "2026-10",
+  "identifier": ["https://doi.org/10.18653/2026.babylm-main.30"],
+  "sameAs": ["https://aclanthology.org/2026.babylm-main.30/", "https://doi.org/10.18653/2026.babylm-main.30"],
+  "isPartOf": {
+    "@type": "PublicationVolume",
+    "name": "Proceedings of the Second BabyLM Workshop"
+  },
+  "pagination": "369-387",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Association for Computational Linguistics",
+    "url": "https://aclanthology.org/"
+  },
+  "url": "https://adamzacharywasserman.com/papers/right-tool-right-job.html",
+  "encoding": {
+    "@type": "MediaObject",
+    "contentUrl": "https://adamzacharywasserman.com/papers/right-tool-right-job.pdf",
+    "encodingFormat": "application/pdf"
+  }
+}
+</script>
+</head>
+<body>
+<main>
+
+<p><a href="/">Adam Zachary Wasserman</a> &rsaquo; Papers</p>
+
+<h1>Right Tool, Right Job</h1>
+<p><em>Native-Language Evaluation, Tokenizer Sensitivity, and Methodological Findings from a French-Only BabyLM</em></p>
+
+<p>Adam Zachary Wasserman (Open Honest Foundation), David Beauchemin (Group for Research in Artificial Intelligence of Laval University, Universit&eacute; Laval). Proceedings of the Second BabyLM Workshop, EMNLP 2026, Budapest, Hungary. Pages 369&ndash;387.</p>
+
+<p><a href="/papers/right-tool-right-job.pdf"><strong>Download the PDF</strong></a> &middot; <a href="https://aclanthology.org/2026.babylm-main.30/">Read at the ACL Anthology (version of record)</a></p>
+
+<h2>Full text</h2>
+
+<p>The text below mirrors the published paper. The ACL Anthology page is the version of record; this copy is served under the paper's Creative Commons Attribution 4.0 licence.</p>
+
+<hr />
+<h2 id="rtrj-abstract">Abstract</h2>
+<p>We submit M&eacute;TRON-FR, a 125M GPT-2 pretrained on 92.47M words of French, to the BabyLM 2026 Strict track. It scores 85.97 &plusmn; 0.17% on QFrBLiMP (a native Quebec-French benchmark of grammatical minimal pairs) and 62.80% on the BabyLM-weighted leaderboard. A cross-lingual GLUE (General Language Understanding Evaluation) protocol that combines French task-data translation with rank-16 LoRA (Low-Rank Adaptation) produces a sharp task-type gradient: relational tasks gain measurably, while world-knowledge tasks regress. Bilingual Lexicon Induction aligns the French embeddings to GPT-2 at p@1 = 68.84 &plusmn; 8.61%, 18&times; above chance, suggesting cross-lingual alignment tracks acquired grammatical competence rather than training duration. An ablation study shows that single-token zero-shot scoring is dominated by tokenizer and template artifacts at the child scale, motivating tokenizer-swap sensitivity, placebo-controlled prompting, and native-language minimal-pair benchmarks as standard diagnostics.</p>
+
+<hr />
+<h2 id="rtrj-introduction">1. Introduction</h2>
+<p>The BabyLM challenge (Warstadt et al., 2023; Hu et al., 2024; Charpentier et al., 2025) asks whether language models can be trained on plausible amounts of input. Submissions in the Strict track are constrained to 100M words, and are evaluated on grammatical, world-knowledge, and downstream-task probes. This budget makes data curation and architectural choices first-order determinants of performance and turns child-scale pretraining into a tractable laboratory for both cognitive-science-inspired hypotheses about acquisition and engineering questions about efficiency.</p>
+<p>Submissions through 2025 have all been in English, raising the question of whether the lessons drawn at the child scale are properties of language acquisition in general or of English specifically. The 2026 edition lifts this restriction (Choshen et al., 2026), and BabyBabelLM (Jumelet et al., 2026a) provides a multilingual training corpus across 15 languages. We submit to this edition M&eacute;TRON-FR, a 125M-parameter GPT-2 pretrained for five epochs on the French-only M&eacute;TRON-FR Strict corpus, with sentence-level oversampling driven by a Haitian-Creole lexical oracle. We evaluate on both the official BabyLM 2025 pipeline and with the Quebec French benchmarks (Beauchemin et al., 2026b; Beauchemin and Khoury, 2025).</p>
+<p>At the date of writing, M&eacute;TRON-FR's 85.97% on QFrBLiMP exceeds the best native-BLiMP (Benchmark of Linguistic Minimal Pairs; Warstadt et al., 2020) score posted in any of the three official languages of the 2026 multilingual track: 80.75% on English BLiMP (Strict, &asymp;100M words), 81.70% on Dutch BLiMP-NL (50M words), and 78.60% on Chinese ZhoBLiMP (50M words). Each version of BLiMP is a separate monolingual native-language minimal-pair evaluation instrument.</p>
+<p>Our single central message is that a French-only child-scale model attains strong native grammatical competence, and that at this scale single-token zero-shot scoring is dominated by tokenizer and answer-template artifacts; everything else in the paper (cross-lingual transfer via BLI and CL GLUE, and the forensic ablations) is evidence in service of that message and of the reporting diagnostics we recommend for non-English child-scale submissions. Our contributions are: (1) we submit, to our knowledge, the first model trained from scratch under the BabyLM 100M-word constraint for evaluation on the Quebec dialect of French; (2) we release a cross-lingual (CL) GLUE adaptation protocol that combines French task-data translation with rank-16 LoRA, and characterize a model's failure modes via three contrastive levers; (3) we adapt Bilingual Lexicon Induction (BLI) as a child-scale geometric diagnostic of CL structural alignment. The model, corpus, bilingual lemma bridge, and all evaluation scripts are available at <a href="https://github.com/adamzwasserman/babylm">github.com/adamzwasserman/babylm</a>.</p>
+
+<hr />
+<h2 id="rtrj-related-work">2. Related Work</h2>
+<h3>Non-English and multilingual child-scale LMs</h3>
+<p>Strict-track BabyLM entries from 2023 to 2025 (Warstadt et al., 2023; Hu et al., 2024; Charpentier et al., 2025) are English-only and have advanced primarily through architectural innovation, with ELC-BERT (Charpentier and Samuel, 2023) and GPT-BERT (Charpentier and Samuel, 2024) as the leading lines of work. The 2026 multilingual axis (Choshen et al., 2026) is enabled by BabyBabelLM (Jumelet et al., 2026a), a developmentally plausible corpus across 15 languages, including French. Cross-linguistic studies with matched architectures document large differences in training efficiency across typologically diverse languages (Wasserman, 2026), with morphologically rich languages reaching grammatical competence with orders-of-magnitude fewer tokens than English.</p>
+<h3>Native non-English minimal-pair and acceptability benchmarks</h3>
+<p>A French-trained model evaluated on translated BLiMP conflates model competence with translation quality and with lexical-frequency artifacts of the translation pipeline. Native targeted-syntactic and acceptability corpora that avoid this confound have been released for several languages following the methodology of Warstadt et al. (2020); the Quebec-French Benchmark of Linguistic Minimal Pairs (QFrBLiMP; Beauchemin et al., 2026b) and the Quebec-French Corpus of Linguistic Acceptability (QFrCoLA; Beauchemin and Khoury, 2025) provide this instrument for Quebec French. The COLE evaluation suite (Beauchemin et al., 2025) bundles these grammatical probes alongside lexical and cultural-knowledge tasks (Beauchemin et al., 2026a).</p>
+<h3>CL transfer and structural alignment</h3>
+<p>Two complementary methods inform our CL setup. BLI learns an orthogonal map between embedding spaces (Mikolov et al., 2013; Lample et al., 2018) and provides a geometric measurement of CL alignment that does not depend on translation, but it was never adapted as a child-scale diagnostic connecting the resulting measurements to the formal-versus-functional linguistic competence distinction (Mahowald et al., 2024). For downstream CL evaluation, parameter-efficient fine-tuning via Low-Rank Adaptation (Hu et al., 2022) preserves the pretrained base by construction and lets us run a four-lever experiment grid on a single submitted checkpoint without losing the grammatical signal measured natively.</p>
+
+<hr />
+<h2 id="rtrj-methodology">3. Methodology</h2>
+<p>We address three orthogonal experimental questions: native grammatical competence (Section 4.1), CL transfer along four levers (BLI in Section 4.3; GLUE adaptation in Section 4.4), and forensic ablations isolating tokenizer, prompt-template, and lexical-frequency confounds in benchmark scoring (Section 5). All experiments share a single submitted checkpoint; no checkpoint is selected per experiment.</p>
+
+<h3 id="rtrj-architecture">3.1 Architecture and Training</h3>
+<p>M&eacute;TRON-FR (Greek <em>m&eacute;tron</em> for "measurement") is a 125M-parameter GPT-2 (Radford et al., 2019) pretrained for five epochs on the M&eacute;TRON-FR Strict corpus (Sections 3.3&ndash;3.4). We select the best checkpoint as the empirically located grammatical-competence peak; intermediate checkpoints are released at the BabyLM-mandated cadence. Architecture hyperparameters, training schedule, hardware, GPU budget, and the released checkpoint manifest are detailed in the paper's appendices.</p>
+<p><strong>Reproduction protocol.</strong> The submitted checkpoint is the headline run; for variance estimation, the paper reports a 5-seed reproduction (seeds 42&ndash;46) at matched corpus, tokenizer, and hyperparameters. Results in Section 4 report mean &plusmn; standard deviation across the 5 seeds, alongside the submitted-checkpoint headline values (epoch 3, seed 42).</p>
+
+<h3 id="rtrj-tokenizer">3.2 Tokenizer</h3>
+<p>The model uses a 50,000-token byte-pair encoding (BPE) (Sennrich et al., 2016) tokenizer trained on the French training corpus itself. Three alternatives were compared in an ablation: 16K/50K/64K child-directed-speech-trained (CDS-trained). The 50K vocabulary yielded the lowest perplexity and the best downstream stability. The tokenizer is not treated as a tuning parameter: Section 5.1 reports a forensic ablation in which only the tokenizer is swapped, with corpus, architecture, training steps, optimizer, and seed held constant.</p>
+
+<h3 id="rtrj-corpus">3.3 Corpus Composition</h3>
+<p>The training corpus is French-only and combines three sources, totalling 92,469,402 words (92.47M) as counted on the released <code>train_french.txt</code>: a grammatically dense base of &asymp;2.10M words from CHILDES French (MacWhinney, 2000), plus &asymp;24.90M words from the non-subtitle portion of the French component of BabyBabelLM (Jumelet et al., 2026a), with the remainder, &asymp;66M words, from filtered French Wikipedia. A hand-curated bilingual French&ndash;English lemma bridge is released alongside the corpus but is not part of the training data: its sole role is to supply the seed dictionary of the BLI diagnostic (Section 4.3). It consists of 73 lemma entries (30 verbs, 18 nouns, 15 adjectives, 10 function words) with full inflection tables and English glosses, enumerating 715 distinct (FR, EN) form-level pairs. The submitted model was trained on the French-only harness; no bridge text enters it. The corpus is pan-French rather than Quebec-specific, since no Quebec-restricted corpus of comparable size exists at the BabyLM scale and most QFrBLiMP phenomena are shared across French varieties; the gap with the Quebec normative prescription is isolated in the anglicism-related subscore (Section 4.1). This simple recipe outperforms a more aggressively engineered reallocation with EWoK-targeted Wikipedia and instruction blocks (ablation in Section 5.1).</p>
+
+<h3 id="rtrj-oracle">3.4 The Haitian-Creole Lexical Oracle</h3>
+<p>Sentences are not sampled uniformly from the three sources. The corpus oversamples by the density of French lemmas whose cognates survived into Haitian Creole, on the working hypothesis, informed by creole-genesis research (Lefebvre, 1998; Mufwene, 2001), that lemmas surviving this contact filter are plausibly disproportionately load-bearing for grammatical communication. No Haitian Creole text enters training; the lemmas act as an oracle lexical filter on French source material only, consistent with prior evidence that mixing analytical languages into morphologically rich corpora degrades the training dynamics of the rich language (Wasserman, 2026). The paper presents the oracle as an exploratory corpus-weighting heuristic, not a validated contribution: its effect is not isolated against an unweighted baseline, and the clean-rebuild control (Section 5.1) bounds any oracle-specific gain to within the training-time noise floor (Section 6). It is reported because it is the recipe that was submitted, and the unweighted-baseline ablation is flagged as follow-up work.</p>
+
+<h3 id="rtrj-evaluation-suite">3.5 Evaluation Suite</h3>
+<p><strong>Official BabyLM 2026 leaderboard.</strong> The paper reports scores on the four instruments of the released 2025 evaluation pipeline: BLiMP (Warstadt et al., 2020), a zero-shot targeted-syntactic benchmark of English minimal pairs across 67 paradigms; the BLiMP Supplement, adding five pragmatic and discourse paradigms in the same format; (Super)GLUE (Wang et al., 2018), seven classification tasks evaluated after fine-tuning; and EWoK (Ivanova et al., 2025), which probes world knowledge across physical, spatial, and social domains as a binary choice. Because a French-trained model is expected to be near chance on the English zero-shot probes, the English-suite numbers are read as a lower-bound sanity check rather than a competitive target.</p>
+<p><strong>Native Quebec-French grammatical competence.</strong> Neither QFrBLiMP nor QFrCoLA is part of the official BabyLM suite; they are native Quebec-French instruments adopted as the primary grammatical probe, on the argument (Section 2) that a native minimal-pair benchmark avoids the translation and lexical-frequency confounds of a translated one. They are complementary to, not a substitute for, MultiBLiMP (Jumelet et al., 2026b), whose French portion targets the metropolitan standard, while QFrBLiMP encodes the Office qu&eacute;b&eacute;cois de la langue fran&ccedil;aise (OQLF) Quebec norm. QFrBLiMP (Beauchemin et al., 2026b) is a corpus of 1,761 minimal pairs annotated for 20 fine-grained linguistic phenomena of Quebec French, taken from the Banque de d&eacute;pannage linguistique (BDL), a public normative grammar resource maintained by the OQLF, and annotated by twelve native Quebec-French annotators. QFrCoLA (Beauchemin and Khoury, 2025) is a sentence-level acceptability judgment corpus extracted from the BDL, with an additional out-of-domain split drawn from the Acad&eacute;mie fran&ccedil;aise normative journal; 69.50% of sentences are labelled acceptable, across 25,153 in-domain sentences plus a separate 2,675-sentence out-of-domain set.</p>
+<p><strong>CL measurements.</strong> Because English benchmarks cannot be applied directly to a French-trained model without translation or CL adaptation, the paper also reports a structural CL measurement via BLI against frozen English embedding matrices (Section 4.3) and a four-lever experiment grid for CL GLUE (Section 4.4).</p>
+
+<h3 id="rtrj-metrics">3.6 Evaluation Metrics</h3>
+<p>The minimal-pair benchmarks (QFrBLiMP, BLiMP, BLiMP Supplement, EWoK) are scored zero-shot as item-level accuracy per paradigm and overall; QFrCoLA is fine-tuned and reported as accuracy and Matthews Correlation Coefficient (MCC) (Matthews, 1975); CL GLUE is fine-tuned with rank-16 LoRA (Hu et al., 2022) on French-translated task data and reported as per-task accuracy and a five-task mean; and BLI reports the orthogonal Procrustes fit and word-translation precision@k on a held-out split.</p>
+
+<hr />
+<h2 id="rtrj-results">4. Results</h2>
+
+<h3 id="rtrj-native-eval">4.1 Native Quebec-French Evaluation</h3>
+<p><strong>QFrBLiMP.</strong> The submitted checkpoint reaches 85.97 &plusmn; 0.17% overall on QFrBLiMP at epoch 3, the empirically located grammatical-competence peak. The epoch-1 reference checkpoint used downstream for adaptation comparisons scores 83.53%. Grammatical accuracy oscillates within a narrow band of approximately 0.40 percentage points across epochs while training loss continues to decline monotonically from epoch 3 onward &mdash; at the BabyLM scale, grammatical competence saturates before perplexity saturates.</p>
+
+<table>
+<thead><tr><th>Bucket</th><th>Accuracy</th></tr></thead>
+<tbody>
+<tr><td>Syntactic</td><td>89.74 &plusmn; 1.32%</td></tr>
+<tr><td>Semantic</td><td>87.19 &plusmn; 1.70%</td></tr>
+<tr><td>Morphological</td><td>85.47 &plusmn; 1.02%</td></tr>
+<tr><td>Anglicism-related</td><td>80.15 &plusmn; 1.54%</td></tr>
+<tr><td><strong>Overall (submitted)</strong></td><td><strong>85.97 &plusmn; 0.17%</strong></td></tr>
+</tbody>
+</table>
+<p><em>Table 1: QFrBLiMP results on the submitted checkpoint, zero-shot, aggregated into four high-level buckets (Beauchemin et al., 2026b). The epoch-1 reference checkpoint scores 83.53% overall.</em></p>
+
+<p><strong>Anglicisms as a probe of normative Quebec French.</strong> On QFrBLiMP a higher score means the model assigns lower probability to the ungrammatical, OQLF-proscribed member of a minimal pair. The anglicism-related bucket is the lowest of the four because sensitivity to the prescriptive norm is the hardest of these signals to acquire at the child scale, not because the model is failing at grammar in general. The sub-score reflects two mechanisms at once: phonotactic and morphological internalization of French regularities, and sensitivity to the prescriptive norm encoded in the BDL itself, where a phonotactically licit French formation (e.g. <em>matcher</em>) is flagged unacceptable because the OQLF prescribes a French-source equivalent (<em>correspondre</em>) as standard. Results on a metropolitan-French benchmark may differ on anglicism-sensitive items, where descriptive metropolitan usage is more permissive; the morphological and syntactic sub-scores are expected to generalize.</p>
+
+<p><strong>QFrCoLA.</strong> On the in-domain test set, the fine-tuned classifier achieves 69.68 &plusmn; 0.50% accuracy and an MCC of 0.13 &plusmn; 0.03 across the 5-seed reproduction. The reference upper bound is BERT-base on English CoLA at MCC 0.52, achieved with &asymp;110M parameters but on the order of 3.30B pretraining tokens (&asymp;2.5B words at the &asymp;1.3 tokens-per-word rate of English BPE) &mdash; roughly 27&times; more words than this submission used at the same parameter scale. The 0.13 MCC is positive and above chance, but well below a model trained at the standard scale.</p>
+
+<h3 id="rtrj-official-suite">4.2 Official BabyLM Suite</h3>
+<p><strong>Translated BLiMP and Supplement.</strong> On translated BLiMP, the submitted checkpoint scores 76.28%, reported strictly as a cross-lingual transfer number since the French-trained model is scored on French translations of originally English items, not directly comparable to English-native models on the original items. For context only, OPT-125M (Zhang et al., 2022) scores 75.30% and ELC-BERT (Charpentier and Samuel, 2023) 85.30% on the English items. The translated BLiMP Supplement scores 34.00%, below chance, reported as a methodological finding rather than a performance claim (Section 5.3).</p>
+<p><strong>GLUE.</strong> Under the submitted configuration, GLUE reaches a mean of 60.90% across five translated tasks, on par with the 61.21% English-LoRA baseline mean. The official English GLUE splits are translated into French via an LLM pass, preserving the original alignment targets; the translation script is released with the submission.</p>
+<p><strong>EWoK.</strong> EWoK falls inside the 95% chance interval [47.90%, 52.10%] for n = 2,200 across all four interventions tested (Section 5.3), reported as a clean structural null result that bounds the task definition at the child scale.</p>
+
+<table>
+<thead><tr><th>Target</th><th>Fit</th><th>p@1 (%)</th><th>p@5 (%)</th><th>p@10 (%)</th></tr></thead>
+<tbody>
+<tr><td>GPT-2 (competent EN)</td><td>0.40 &plusmn; 0.03</td><td>68.84 &plusmn; 8.61</td><td>91.87 &plusmn; 6.07</td><td>98.56 &plusmn; 1.97</td></tr>
+<tr><td>Matched-arch failed-EN</td><td>0.51</td><td>25.00</td><td>52.10</td><td>66.70</td></tr>
+<tr><td>Random orthogonal (ref)</td><td>&minus;0.20</td><td>11.50</td><td>26.90</td><td>53.80</td></tr>
+<tr><td>Chance (1/n<sub>test</sub>)</td><td>&mdash;</td><td>3.80</td><td>19.20</td><td>38.50</td></tr>
+</tbody>
+</table>
+<p><em>Table 2: BLI Procrustes alignment from the BabyLM French model to two English embedding spaces. Fit = 1 &minus; &Vert;E<sub>FR</sub>W &minus; E<sub>EN</sub>&Vert;&sup2;<sub>F</sub> / &Vert;E<sub>EN</sub>&Vert;&sup2;<sub>F</sub> (1.00 perfect, 0.00 no alignment); p@k is held-out word-translation precision at the k nearest neighbours under the learned map.</em></p>
+
+<p><strong>Weighted leaderboard score.</strong> On the BabyLM-weighted metric, the submission scores 62.80%, at or above all Strict-track reference points re-evaluated on the 2025 pipeline (GPT-BERT, Charpentier and Samuel 2024, NLP 57.8&ndash;63.0, macro 40.8&ndash;43.5; 2025 Strict-track winners, Charpentier et al., 2025). This is read not as competitive outperformance but as evidence that the language-choice axis is empirically larger than the architectural axis the field has been optimizing on.</p>
+
+<h3 id="rtrj-bli">4.3 CL Structural Alignment via BLI</h3>
+<p>The first CL question &mdash; does a French-trained model exhibit structure recognizably aligned with that of English-trained models? &mdash; admits a direct geometric answer via BLI (Mikolov et al., 2013; Lample et al., 2018): a frozen orthogonal map is learned between the two models' embedding spaces on a seed dictionary, then held-out word-translation precision@k is measured by nearest-neighbour retrieval in the mapped space. The seed dictionary is the form-level expansion of the 73-entry bilingual lemma bridge (Section 3.3); its 715 enumerated pairs reduce to 242 (FR, EN) pairs (194 to fit the map, 48 held out) after a morphology-aware parser pass. The BabyLM French model is compared against two English embedding targets: GPT-2 (Radford et al., 2019), 117M parameters trained on &asymp;8B WebText tokens and fully grammatically competent; and a matched-architecture 125M English model that plateaued at chance (40%) on English grammar probes despite training on 6.50B C4 tokens (Wasserman, 2026).</p>
+<p>Alignment to GPT-2 reaches p@1 of 68.84 &plusmn; 8.61% on held-out word pairs, an order of magnitude above chance, purely via a frozen 768&times;768 orthogonal matrix; content-word alignments are rank-1 nearly universally (<em>fuir&rarr;flee</em>, <em>donner&rarr;give</em>, <em>cass&eacute;&rarr;broke</em>, <em>imaginer&rarr;imagine</em>), and morphological features map structurally (<em>&eacute;crivent&rarr;write</em>, <em>r&eacute;v&eacute;l&eacute;&rarr;revealed</em>). The decisive contrast is the matched-architecture English model that failed to acquire English grammar: alignment drops to p@1 of 25.00% despite training on 6.50B tokens (71&times; more than this submission, and 50% more than GPT-2 on a per-token basis). Structural alignment tracks acquired grammatical competence, not duration or architecture.</p>
+
+<h3 id="rtrj-glue-grid">4.4 CL GLUE Experiment Grid</h3>
+<p>Four LoRA-adapted levers for CL GLUE (Hu et al., 2022) are tested on each reproduction seed, varying the task-data language, the LoRA rank, and the number of epochs; the key contrast is D+C (task data translated to French, rank-16 LoRA) against the English-LoRA Baseline. The translation lever (D+C) does not dominate uniformly across tasks but produces a sharp task-type gradient: the relational tasks BoolQ (+3.45pp), RTE (+5.13pp), and MRPC (+2.89pp) gain measurably over the baseline, whereas the world-knowledge task MNLI regresses (&minus;11.10pp) and the discourse-coreference task WSC is statistically inconclusive (&minus;1.92pp with &sigma; = 8.88pp). The mean across the five tasks is therefore approximately flat (&minus;0.31pp), but the per-task structure is the contribution: training-language adaptation helps where the task probes structural relations and not where it probes encyclopedic content or extended discourse.</p>
+
+<table>
+<thead><tr><th>Task</th><th>Baseline</th><th>A</th><th>C</th><th>D+C</th><th>&Delta;</th></tr></thead>
+<tbody>
+<tr><td>BoolQ</td><td>62.36 &plusmn; 0.33</td><td>63.10 &plusmn; 0.72</td><td>62.89 &plusmn; 0.13</td><td><strong>65.81 &plusmn; 0.51</strong></td><td>+3.45</td></tr>
+<tr><td>RTE</td><td>53.14 &plusmn; 2.65</td><td>53.36 &plusmn; 2.71</td><td>52.85 &plusmn; 1.69</td><td><strong>58.27 &plusmn; 2.39</strong></td><td>+5.13</td></tr>
+<tr><td>MRPC</td><td>68.77 &plusmn; 0.93</td><td>69.22 &plusmn; 0.91</td><td>68.58 &plusmn; 0.84</td><td><strong>71.67 &plusmn; 0.73</strong></td><td>+2.89</td></tr>
+<tr><td>WSC</td><td>58.46 &plusmn; 4.16</td><td><strong>59.42 &plusmn; 2.19</strong></td><td>58.85 &plusmn; 4.05</td><td>56.54 &plusmn; 8.88</td><td>&minus;1.92</td></tr>
+<tr><td>MNLI</td><td><strong>63.31 &plusmn; 0.93</strong></td><td>64.47 &plusmn; 0.74</td><td>64.29 &plusmn; 0.58</td><td>52.21 &plusmn; 3.83</td><td>&minus;11.10</td></tr>
+<tr><td><strong>Mean</strong></td><td>61.21</td><td>61.91</td><td>61.49</td><td>60.90</td><td>&minus;0.31</td></tr>
+</tbody>
+</table>
+<p><em>Table 3: CL GLUE grid (mean &plusmn; std across 5 seeds); best per task in bold. &Delta; is the gain of D+C over the Baseline. MultiRC and QQP held at baseline values for budget reasons. The inference-time vocabulary-axiom lever (B) is placebo-tested separately in Section 5.2.</em></p>
+
+<p>The per-task deltas of D+C over the Baseline conflate LoRA rank (8 vs. 16) with the language of the task data; lever C (rank-16 English-LoRA, run on all five tasks) isolates the rank effect within a single language and shows no consistent gain over the rank-8 Baseline, so the structure in D+C is attributable to training-language adaptation rather than to rank. The paper does not run the symmetric control &mdash; the same French-translated + rank-16 LoRA pipeline applied to an English-native child-scale model &mdash; so it cannot fully exclude that the pipeline benefits any model regardless of pretraining language; this is flagged as follow-up work.</p>
+<p><strong>LoRA preserves the base by construction.</strong> Each per-task LoRA adapter applied to the epoch-1 checkpoint yields an identical 83.53% on QFrBLiMP because the base parameters are bit-identical and the adapter weights do not enter the autoregressive head. Full fine-tuning on BoolQ drifts the QFrBLiMP score by &minus;0.17pp to 83.36%. LoRA is adopted as the headline adaptation method on the strength of this construction-time preservation guarantee, argued to be methodologically preferable to post-hoc verification at child scale, where every grammatical-competence parameter is hard-won.</p>
+
+<hr />
+<h2 id="rtrj-methodological-findings">5. Methodological Findings and Recommendations</h2>
+<p>Four ablations are reported as constraints on the interpretation of child-scale zero-shot scoring. None are pre-registered; they emerged during the preparation of submissions and are presented as forensic diagnostics rather than confirmatory tests. Together they support a single observation: at 125M parameters and 100M words, single-token log-probability scoring on short-sequence benchmarks responds principally to lexical-distributional properties of the tokenizer and the answer template, with task-level competence a secondary signal at best.</p>
+
+<h3 id="rtrj-tokenizer-swap">5.1 Tokenizer-Swap on GLUE-Axiomatic</h3>
+<p>An initial, substantially reallocated 93M-word corpus ("v2": 38M words of EWoK-targeted Wikipedia, 25M words of instruction data in GLUE format, and a 16K CDS-trained BPE tokenizer) regressed by 7.70 percentage points on GLUE-axiomatic relative to the simpler v1 corpus.</p>
+
+<table>
+<thead><tr><th>Variant</th><th>QFrBLiMP</th><th>EWoK</th><th>GLUE-ax</th></tr></thead>
+<tbody>
+<tr><td>v1 (chck_92M)</td><td>83.53</td><td>50.95</td><td>51.00</td></tr>
+<tr><td>v2 (full reallocation)</td><td>82.68</td><td>50.59</td><td>43.30</td></tr>
+<tr><td>v3a (v1 recipe rebuild)</td><td>83.08</td><td>51.59</td><td>46.10</td></tr>
+<tr><td>v3b (v3a + 15M Opus)</td><td>83.30</td><td>50.50</td><td>50.70</td></tr>
+<tr><td>v3c (v3a + 38M EWoK Wiki)</td><td>83.08</td><td>52.32</td><td>50.70</td></tr>
+<tr><td>v3d (v3a + 16K tokenizer)</td><td>82.68</td><td>51.36</td><td>43.50</td></tr>
+</tbody>
+</table>
+<p><em>Table 4: Single-intervention ablation isolating which v2 component caused the 7.70pp GLUE-axiomatic collapse. Only v3d, the tokenizer swap, reproduces the v2 floor.</em></p>
+
+<p>To isolate which intervention caused the regression, four additional models were trained on the v1 corpus, varying one component at a time. v3d alone reproduces the entire v2 GLUE-axiomatic collapse (43.50% vs. v2's 43.30%), with the same corpus as v3a, v3b, and v3c. The format-targeted instructions and the EWoK-targeted Wikipedia, introduced individually on top of the v1 recipe, do not regress GLUE-axiomatic; the 16K CDS tokenizer swap, holding all else constant, does.</p>
+<p>A second observation reinforces the reading: v3a, a clean rebuild of v1 with a nominally identical recipe, scores 4.90pp lower than v1 itself. The difference was accidental, not designed &mdash; a different pre-tokenization shuffle seed reordered the sentences of an otherwise identical corpus, changing neither the source material nor the word budget, yet producing GLUE-axiomatic swings comparable to differences between models. The score is a property of the tokenizer's vocabulary against the scoring protocol's answer-template tokens, not of task-level competence. The fine-tuned LoRA numbers adopted as the headline GLUE results (Section 4.4) replace single-token scoring with a learned decision boundary and are not subject to this artifact. Any method comparing log-probabilities of single-token answers across prompts is vulnerable, and a benchmark that does not report tokenizer-swap sensitivity cannot distinguish task-competence from tokenizer-vocabulary differences.</p>
+
+<h3 id="rtrj-placebo">5.2 Placebo Control on Dictionary-Axiom Prompting</h3>
+<p>An inference-time approach prepending a French&ndash;English vocabulary axiom block to each English benchmark item produced apparent gains of 5&ndash;9pp on three GLUE tasks (BoolQ, RTE, MNLI). A placebo control falsified the interpretation.</p>
+
+<table>
+<thead><tr><th>Task</th><th>Bare</th><th>Targeted</th><th>Placebo</th><th>Tautology</th></tr></thead>
+<tbody>
+<tr><td>BoolQ</td><td>45.20</td><td>49.20</td><td>50.00</td><td>48.20</td></tr>
+<tr><td>RTE</td><td>54.00</td><td>54.00</td><td>54.00</td><td>54.00</td></tr>
+<tr><td>MNLI</td><td>32.20</td><td>35.20</td><td>35.20</td><td>34.00</td></tr>
+<tr><td><strong>Mean</strong></td><td>43.80</td><td>46.10</td><td>46.40</td><td>45.40</td></tr>
+</tbody>
+</table>
+<p><em>Table 5: Dictionary-axioms placebo control. Targeted: relevant FR&ndash;EN pairs. Placebo: random, unrelated FR&ndash;EN pairs of the same number. Tautology: en=en pairs containing zero translation information.</em></p>
+
+<p>Targeted minus bare is +2.33pp; placebo minus bare is +2.60pp; tautology minus bare is +1.60pp. The translation-specific effect (targeted minus placebo) is &minus;0.27pp: random, unrelated axioms produce as much improvement as targeted ones. The semantic content of the axiom block is irrelevant; the gain is structural prompting noise, further inflated in the original 5&ndash;9pp effect by an answer-template confound. With template held constant, the structural prompting effect is approximately 2pp &mdash; a null result: structural prompting at the child scale yields a small, content-independent GLUE gain but does not constitute evidence of CL lexical transfer via vocabulary mappings.</p>
+
+<h3 id="rtrj-supplement-ewok">5.3 Translated BLiMP Supplement and EWoK at Child Scale</h3>
+<p>The translated BLiMP Supplement score (34%, Section 4.2) is below chance because the items contain a systematic lexical-frequency confound: in <em>qa-congruence-easy</em>, for instance, the "good" French sentence consistently has a less-frequent content word than the "bad" sentence, and the model prefers the higher-frequency alternative regardless of grammaticality. The score measures translation-specific lexical frequency in the training distribution, not the pragmatic inference phenomena the English original probes, and is reported as honest evidence rather than a competence claim. EWoK at n = 2,200 falls inside the 95% chance interval [47.90%, 52.10%] across all four interventions tested (raw pretraining, EWoK-targeted Wikipedia, dictionary axioms, retrieval-augmented prompting), with conditions ranging 49.86&ndash;50.95%: the right tool for world knowledge at 125M parameters / 100M words does not exist within the BabyLM envelope, and inference-time tricks cannot substitute for parameters or data.</p>
+
+<h3 id="rtrj-recommendations">5.4 Recommendations</h3>
+<p>The unifying observation across Sections 4 and 5 is that no single instrument fits every evaluation decision at the child scale (summarized for seven decisions in Appendix A below; each row is backed by an experiment in the paper, and every wrong-tool entry was tested and produced a null or negative result).</p>
+<p><strong>Native-language evaluation as the preferred axis.</strong> The gap between QFrBLiMP (85.97%, native) and translated BLiMP (76.28%) is 9.69 points on essentially the same kind of probe, differing only in whether the items are native or translated; translated minimal-pair benchmarks at child scale conflate model competence with translation quality and lexical-frequency artifacts (Section 5.3). Where a native-language benchmark exists, it is the cleaner instrument; otherwise a placebo-controlled translation pass is a workable second-best.</p>
+<p><strong>Recommended reporting metrics.</strong> For child-scale submissions scored by single-token log-probability on short-sequence benchmarks, two diagnostics should accompany headline accuracy: tokenizer-swap sensitivity (re-evaluating under a second BPE tokenizer trained on a different distribution) and placebo-controlled prompting (re-evaluating any prompt-prepended scoring under an unrelated-content prompt of matched length). Without them, a benchmark cannot separate task competence from tokenizer-vocabulary or prompt artifacts.</p>
+
+<hr />
+<h2 id="rtrj-conclusion">6. Conclusion</h2>
+<p>M&eacute;TRON-FR demonstrates that French-only child-scale pretraining produces a BabyLM submission scoring 85.97% on QFrBLiMP, above the best native-BLiMP score in any other 2026 official language, and 62.80% on the BabyLM-weighted metric, at or above the re-evaluated Strict-track reference points, while exposing measurement gaps within the suite.</p>
+<p>The paper does not argue that this submission supersedes the architectural line of work (Charpentier and Samuel, 2023, 2024); it tests a different axis, the choice of pretraining language, enabled by the 2025 rule change. Native-language minimal-pair benchmarks and protocol-level diagnostics belong in the standard reporting set for child-scale submissions relying on single-token zero-shot scoring.</p>
+
+<hr />
+<h2 id="rtrj-limitations">Limitations</h2>
+<p>The submitted checkpoint is from a single pretraining seed; for variance estimation, the paper reports a 5-seed reproduction on the headline downstream evaluations (QFrBLiMP, QFrCoLA, BLI, CL GLUE). The 4.90-percentage-point gap on GLUE-axiomatic between two nominally identical recipe rebuilds (Section 5.1, v1 vs. v3a) is a separate, training-time noise floor that bounds the resolution of any single-seed claim on this benchmark to approximately 5pp at this scale; fine-tuned LoRA numbers are adopted as the GLUE headline partly because they are not subject to this artifact.</p>
+<p>Several quantitative sub-claims sit within or near that noise floor and should be read accordingly: the per-task gains in Table 3 (BoolQ +3.45pp, RTE +5.13pp, MRPC +2.89pp; std &le; 2.70pp on the gain) are above the noise floor, while the WSC and MNLI deltas are within or below it, and the relative differences between v3a, v3b, and v3c in Table 4 are of comparable magnitude to the rebuild noise. The qualitative conclusions, that the translated-data lever (D+C) helps short-input relational tasks while the inference-time-axiom lever (B) does not, and that only the tokenizer swap (v3d) reproduces the v2 GLUE-axiomatic floor, do not depend on point-estimate precision and survive within the noise floor; the per-task point estimates do not.</p>
+<p>The Quebec-French normative scope of QFrBLiMP and QFrCoLA is a deliberate choice but a real limitation: anglicism-sensitive findings do not generalize to metropolitan French without re-validation, since the metropolitan norm is more permissive on lexical anglicisms; morphological and syntactic findings are expected to generalize.</p>
+<p>The single-language design cannot adjudicate whether the observed phenomena &mdash; the native-vs-translated minimal-pair gap, the BLI competence-vs-duration contrast, and the tokenizer and placebo sensitivities &mdash; are French-specific or general to child-scale non-English pretraining. Replicating the protocol across the BabyBabelLM languages with native minimal-pair instruments would test whether the right-tool mapping holds cross-linguistically.</p>
+<p>The methodological findings in Section 5 are post hoc forensic diagnostics that emerged during submission preparation, not pre-registered confirmatory tests, and are reported as constraints on interpretation rather than confirmatory claims. The Haitian-Creole lexical oracle is a corpus-curation heuristic whose contribution is not isolated against an unweighted baseline within the paper; the v3a clean-rebuild result bounds any oracle-specific contribution to within the noise floor of the rebuild itself.</p>
+<p>The CL GLUE results are not directly comparable to English-trained baselines such as ELC-BERT or GPT-BERT, which report English-native fine-tuning on English task data, while this work reports rank-16 LoRA on French-translated task data. Two controls are missing from the present protocol: the per-task gains over the English-LoRA baseline conflate LoRA rank with the language of the task data (the rank-16 English-LoRA condition isolates the rank effect and shows no consistent gain, supporting the reading that the structure in lever D+C is driven by training-language adaptation rather than rank); and applying the same translated-French + rank-16 LoRA pipeline to an English-native child-scale model, to test whether the protocol benefits any model regardless of pretraining language, was outside the scope of computation for this submission and is flagged for follow-up work.</p>
+
+<hr />
+<h2 id="rtrj-ethics">Ethical Considerations</h2>
+<p>The training corpus is assembled from public-domain or research-licensed French sources: CHILDES via childes-db (MacWhinney, 2000), French Wikipedia, and the openly released babylm-fra component of BabyBabelLM (Jumelet et al., 2026a). The hand-curated bilingual lemma bridge is released as an evaluation resource for the BLI diagnostic and is not part of the training corpus. No human-subjects data is collected for this study, and no individually identifying content is introduced beyond what is already published in the source corpora.</p>
+<p>The Haitian-Creole lexical oracle uses a high-frequency word list as an instrument to oversample French sentences; no Haitian-Creole text enters training, and the procedure does not model, generate, or make claims about Haitian Creole as a language. The paper notes the asymmetry explicitly: a creole derived from French serves here as an analytic tool for a French-only model, and no inference is made about Haitian Creole grammar or its speakers from the procedure.</p>
+<p>QFrBLiMP encodes the prescriptive norm of the Office qu&eacute;b&eacute;cois de la langue fran&ccedil;aise, an autonomous regulatory body whose recommendations differ from metropolitan French usage on the items the anglicism category probes; submissions evaluated on QFrBLiMP should report this scope alongside the score.</p>
+<p>The released model is a 125M-parameter French language model trained on 92.47M words. At this scale, generation quality is limited, and the model is not appropriate for user-facing applications; it is released as a research artifact for the BabyLM community, not as a deployment-ready system.</p>
+
+<hr />
+<h2 id="rtrj-ai-use">Use of AI Assistants</h2>
+<p>Generative AI assistants (large language models) were used during the preparation of this submission. Their use was limited to: (i) copy-editing and language correction of author-written prose, including rephrasing for clarity and proofreading in the style of a Grammarly-type tool; and (ii) code-review and error-detection assistance applied to scripts that had been written and initially validated by the authors. All code in this submission was originally written by the authors; AI assistants were used to audit and review it, not to produce it. AI assistants were not used to generate research ideas, conduct experiments, run analyses, write substantive scientific argumentation, or perform literature search. The authors take full responsibility for all content.</p>
+
+<hr />
+<h2 id="rtrj-acknowledgements">Acknowledgements</h2>
+<p>This research was made possible thanks to the support of a Canadian insurance company, NSERC research grant RDCPJ 537198-18, and an FRQNT doctoral research grant. The authors thank the reviewers for their comments regarding this work.</p>
+
+<hr />
+<h2 id="rtrj-references">References</h2>
+<p>David Beauchemin and Richard Khoury. 2025. QFrCoLA: A Quebec-French Corpus of Linguistic Acceptability Judgments. In <em>Proceedings of the Conference on Empirical Methods in Natural Language Processing</em>, pages 119&ndash;130, Suzhou, China. Association for Computational Linguistics.</p>
+<p>David Beauchemin, Yan Tremblay, Mohamed Amine Youssef, and Richard Khoury. 2025. COLE: A Comprehensive Benchmark for French Language Understanding Evaluation. Preprint, arXiv:2510.05046.</p>
+<p>David Beauchemin, Yan Tremblay, Mohamed Amine Youssef, and Richard Khoury. 2026a. Idiom Understanding as a Tool to Measure the Dialect Gap. In <em>Findings of the Association for Computational Linguistics: ACL 2026</em>, pages 505&ndash;522, San Diego, California, United States. Association for Computational Linguistics.</p>
+<p>David Beauchemin, Pier-Luc Veilleux, Richard Khoury, and Johanna-Pascale Roy. 2026b. QFrBLiMP: A Quebec-French Benchmark of Linguistic Minimal Pairs. In <em>Findings of the Association for Computational Linguistics: EACL 2026</em>, pages 4274&ndash;4304, Rabat, Morocco. Association for Computational Linguistics.</p>
+<p>Lucas Charpentier, Leshem Choshen, Ryan Cotterell, Mustafa Omer Gul, Michael Y. Hu, Jing Liu, Jaap Jumelet, Tal Linzen, Aaron Mueller, Candace Ross, Raj Sanjay Shah, Alex Warstadt, Ethan Gotlieb Wilcox, and Adina Williams. 2025. Findings of the BabyLM Challenge: Accelerating Language Modeling Research with Cognitively Plausible Data. In <em>Proceedings of the BabyLM Workshop</em>, pages 399&ndash;420, Suzhou, China. Association for Computational Linguistics.</p>
+<p>Lucas Georges Gabriel Charpentier and David Samuel. 2023. Not All Layers Are Equally as Important: Every Layer Counts BERT. In <em>Proceedings of the BabyLM Challenge at the Conference on Computational Natural Language Learning</em>.</p>
+<p>Lucas Georges Gabriel Charpentier and David Samuel. 2024. GPT or BERT: Why Not Both? In <em>Proceedings of the BabyLM Challenge at the Conference on Computational Natural Language Learning</em>.</p>
+<p>Leshem Choshen, Ryan Cotterell, Mustafa Omer Gul, Jaap Jumelet, Tal Linzen, Aaron Mueller, Suchir Salhan, Raj Sanjay Shah, Alex Warstadt, and Ethan Gotlieb Wilcox. 2026. BabyLM Turns 4 and Goes Multilingual: Call for Papers for the 2026 BabyLM Workshop. Preprint, arXiv:2602.20092.</p>
+<p>Edward J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean Wang, Lu Wang, and Weizhu Chen. 2022. LoRA: Low-Rank Adaptation of Large Language Models. In <em>International Conference on Learning Representations</em>.</p>
+<p>Michael Y. Hu, Aaron Mueller, Candace Ross, Adina Williams, Tal Linzen, Chengxu Zhuang, Leshem Choshen, Ryan Cotterell, Alex Warstadt, and Ethan Gotlieb Wilcox, editors. 2024. <em>The BabyLM Challenge at the Conference on Computational Natural Language Learning</em>. Association for Computational Linguistics, Miami, FL, USA.</p>
+<p>Anna A. Ivanova, Aalok Sathe, Benjamin Lipkin, Unnathi U. Kumar, Setayesh Radkani, Thomas H. Clark, Carina Kauf, Jennifer Hu, R. T. Pramod, Gabriel Grand, Vivian C. Paulun, Maria Ryskina, Ekin Aky&uuml;rek, Ethan G. Wilcox, Nafisa Rashid, Leshem Choshen, Roger Levy, Evelina Fedorenko, Joshua Tenenbaum, and Jacob Andreas. 2025. Elements of World Knowledge (EWoK): A Cognition-Inspired Framework for Evaluating Basic World Knowledge in Language Models. <em>Transactions of the Association for Computational Linguistics</em>, 13:1245&ndash;1270.</p>
+<p>Jaap Jumelet, et al. 2026a. BabyBabelLM: A Multilingual Benchmark of Developmentally Plausible Training Data. In <em>Proceedings of the Conference of the European Chapter of the Association for Computational Linguistics (Volume 1: Long Papers)</em>, pages 3297&ndash;3329, Rabat, Morocco. Association for Computational Linguistics.</p>
+<p>Jaap Jumelet, Leonie Weissweiler, Joakim Nivre, and Arianna Bisazza. 2026b. MultiBLiMP 1.0: A Massively Multilingual Benchmark of Linguistic Minimal Pairs. <em>Transactions of the Association for Computational Linguistics</em>, 14:193&ndash;216.</p>
+<p>Guillaume Lample, Alexis Conneau, Marc'Aurelio Ranzato, Ludovic Denoyer, and Herv&eacute; J&eacute;gou. 2018. Word Translation Without Parallel Data. In <em>International Conference on Learning Representations</em>.</p>
+<p>Claire Lefebvre. 1998. <em>Creole Genesis and the Acquisition of Grammar: The Case of Haitian Creole</em>. Cambridge University Press, Cambridge.</p>
+<p>Brian MacWhinney. 2000. <em>The CHILDES Project: Tools for Analyzing Talk, Volume II: The Database</em>, 3rd edition. Lawrence Erlbaum Associates, Mahwah, NJ.</p>
+<p>Kyle Mahowald, Anna A. Ivanova, Idan A. Blank, Nancy Kanwisher, Joshua B. Tenenbaum, and Evelina Fedorenko. 2024. Dissociating Language and Thought in Large Language Models. <em>Trends in Cognitive Sciences</em>, 28(6):517&ndash;540.</p>
+<p>B. W. Matthews. 1975. Comparison of the Predicted and Observed Secondary Structure of T4 Phage Lysozyme. <em>Biochimica et Biophysica Acta (BBA) &ndash; Protein Structure</em>, 405(2):442&ndash;451.</p>
+<p>Tomas Mikolov, Quoc V. Le, and Ilya Sutskever. 2013. Exploiting Similarities Among Languages for Machine Translation. arXiv preprint arXiv:1309.4168.</p>
+<p>Salikoko S. Mufwene. 2001. <em>The Ecology of Language Evolution</em>. Cambridge University Press, Cambridge.</p>
+<p>Alec Radford, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and Ilya Sutskever. 2019. Language Models Are Unsupervised Multitask Learners. <em>OpenAI blog</em>, 1(8):9.</p>
+<p>Rico Sennrich, Barry Haddow, and Alexandra Birch. 2016. Neural Machine Translation of Rare Words with Subword Units. In <em>Proceedings of the Annual Meeting of the Association for Computational Linguistics (Volume 1: Long Papers)</em>, pages 1715&ndash;1725, Berlin, Germany. Association for Computational Linguistics.</p>
+<p>Alex Wang, Amanpreet Singh, Julian Michael, Felix Hill, Omer Levy, and Samuel R. Bowman. 2018. GLUE: A Multi-Task Benchmark and Analysis Platform for Natural Language Understanding. In <em>Proceedings of the EMNLP Workshop BlackboxNLP</em>.</p>
+<p>Alex Warstadt, Aaron Mueller, Leshem Choshen, Ethan Wilcox, Chengxu Zhuang, Juan Ciro, Rafael Mosquera, Bhargavi Paranjabe, Adina Williams, Tal Linzen, and Ryan Cotterell. 2023. Findings of the BabyLM Challenge: Sample-Efficient Pretraining on Developmentally Plausible Corpora. In <em>Proceedings of the BabyLM Challenge at the Conference on Computational Natural Language Learning</em>, pages 1&ndash;34, Singapore. Association for Computational Linguistics.</p>
+<p>Alex Warstadt, Alicia Parrish, Haokun Liu, Anhad Mohananey, Wei Peng, Sheng-Fu Wang, and Samuel R. Bowman. 2020. BLiMP: The Benchmark of Linguistic Minimal Pairs for English. <em>Transactions of the Association for Computational Linguistics</em>, 8:377&ndash;392.</p>
+<p>Adam Zachary Wasserman. 2026. The Scaling Hypothesis Is Language-Contingent: Evidence from Cross-Linguistic Training Dynamics. SSRN preprint 7115418.</p>
+<p>Susan Zhang, et al. 2022. OPT: Open Pre-trained Transformer Language Models. arXiv preprint arXiv:2205.01068.</p>
+
+<hr />
+<h2 id="rtrj-appendix-a">Appendix A: Right Tool, Right Job Summary</h2>
+<table>
+<thead><tr><th>Job</th><th>Right tool</th><th>Wrong tool tried</th></tr></thead>
+<tbody>
+<tr><td>Corpus weighting</td><td>Cross-linguistic evolutionary filter (Section 3.4, exploratory)</td><td>Editorial intuition</td></tr>
+<tr><td>Grammatical competence</td><td>French pretraining</td><td>English at child scale</td></tr>
+<tr><td>Acceptability judgment</td><td>Fine-tune classification head (Section 4.1)</td><td>Zero-shot perplexity</td></tr>
+<tr><td>CL GLUE</td><td>LoRA on translated task data (Section 4.4)</td><td>Inference-time vocabulary axioms (Section 5.2)</td></tr>
+<tr><td>CL structure</td><td>Procrustes on frozen embeddings (Section 4.3)</td><td>Direct task transfer</td></tr>
+<tr><td>World knowledge</td><td>More parameters or data (out of constraint)</td><td>Any child-scale intervention (Section 5.3)</td></tr>
+<tr><td>Adaptation preservation</td><td>LoRA (Section 4.4)</td><td>Full fine-tuning</td></tr>
+</tbody>
+</table>
+<p><em>Table 6: each row is backed by an experiment in the paper; every wrong-tool entry was tested and produced a null or negative result.</em></p>
+
+<p>Appendices B through M (evaluation metric details, the Haitian-Creole oracle extraction procedure, the CL GLUE lever specification, the reproduction checklist, the per-paradigm translated-BLiMP breakdown, BLI retrieval examples, the OQLF normative framework, and the full training/hardware specification) are in the PDF.</p>
+
+<hr />
+<h2>Identifiers</h2>
+<ul>
+  <li>DOI (ACL Anthology, canonical): <a href="https://doi.org/10.18653/2026.babylm-main.30">10.18653/2026.babylm-main.30</a></li>
+  <li>ACL Anthology: <a href="https://aclanthology.org/2026.babylm-main.30/">2026.babylm-main.30</a></li>
+  <li>ORCID (Wasserman): <a href="https://orcid.org/0009-0002-8865-6583">0009-0002-8865-6583</a></li>
+  <li>Code, corpus, and evaluation scripts: <a href="https://github.com/adamzwasserman/babylm">github.com/adamzwasserman/babylm</a></li>
+  <li>OSF pre-registrations: <a href="https://osf.io/sj48b">SJ48B</a>, <a href="https://osf.io/pcx2d">PCX2D</a></li>
+  <li>Licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></li>
+</ul>
+
+<h2>Cite as</h2>
+<p>Wasserman, A. Z., &amp; Beauchemin, D. (2026). <em>Right Tool, Right Job: Native-Language Evaluation, Tokenizer Sensitivity, and Methodological Findings from a French-Only BabyLM.</em> In Proceedings of the Second BabyLM Workshop (pp. 369&ndash;387). Budapest, Hungary: Association for Computational Linguistics. https://doi.org/10.18653/2026.babylm-main.30</p>
+
+</main>
+</body>
+</html>

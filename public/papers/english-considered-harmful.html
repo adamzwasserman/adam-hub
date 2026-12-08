@@ -8,21 +8,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://adamzacharywasserman.com/papers/english-considered-harmful.html">
 
-<!--
-  Highwire Press citation tags. These are what Google Scholar requires to
-  recognise a page as a scholarly article: title, first author, publication
-  year, and a link to a PDF whose text is extractable. Everything else on this
-  page is for humans.
-
-  This page exists because the Zenodo deposit of the same paper is served with
-  a robots directive suppressing indexing while the account is unverified,
-  which has kept it out of Google and Google Scholar since April 2026.
-  Self-hosting removes the gatekeeper: no verification, no affiliation test,
-  no queue. The directive is described rather than quoted here on purpose: a
-  crawler that scans for the literal string instead of parsing the document
-  would otherwise read this page as suppressed too, which is exactly what a
-  regex-based checker did on 2026-08-15.
--->
+<!-- Highwire Press citation metadata -->
 <meta name="citation_title" content="English Considered Harmful: How Morphological Poverty Pollutes Language Model Training">
 <meta name="citation_author" content="Wasserman, Adam Zachary">
 <meta name="citation_author_institution" content="Open Honest Foundation">
@@ -105,7 +91,13 @@
 <hr />
 <h2 id="ech-introduction">1. Introduction</h2>
 <p>The title of this paper deliberately echoes Dijkstra’s famous “Go To Statement Considered Harmful” (1968). Where Dijkstra argued that a ubiquitous programming practice was actively detrimental to software quality, we argue that a ubiquitous training practice—English-dominated corpora—may be actively detrimental to language model learning efficiency.</p>
-<p>Modern English is morphologically impoverished. Through centuries of grammatical simplification, it has lost: - Grammatical gender and associated agreement - Most case marking (from Old English’s four cases to vestigial forms) - Rich verb conjugation (minimal person/number agreement) - Adjective-noun agreement</p>
+<p>Modern English is morphologically impoverished. Through centuries of grammatical simplification, it has lost:</p>
+<ul>
+<li>Grammatical gender and associated agreement</li>
+<li>Most case marking (from Old English’s four cases to vestigial forms)</li>
+<li>Rich verb conjugation (minimal person/number agreement)</li>
+<li>Adjective-noun agreement</li>
+</ul>
 <p>This poverty has a consequence that the field has overlooked: <strong>English text provides sparse structural signal</strong>. Where French marks gender and number redundantly across articles, adjectives, verbs, and participles—providing multiple views of the same grammatical relationship—English leaves these relationships implicit, recoverable only through word order and context.</p>
 <p>We hypothesized that this difference would affect learning efficiency. We found something stronger: English doesn’t merely fail to help; it actively <em>hurts</em> when mixed with structurally explicit languages.</p>
 <h3 id="ech-contributions">1.1 Contributions</h3>
@@ -139,8 +131,18 @@
 <hr />
 <h2 id="ech-experiment-1-french-vs.-english">3. Experiment 1: French vs. English</h2>
 <h3 id="ech-design">3.1 Design</h3>
-<p>We trained identical 125M parameter transformers on: - <strong>English</strong>: C4 corpus, English subset - <strong>French</strong>: C4 corpus, French subset</p>
-<p>All variables held constant: - Architecture: GPT-2 style (12 layers, 768 hidden, 12 heads) - Hyperparameters: lr=6e-4, batch=2, seq=512 - Random seed: 42 - Tokenizer: Joint 50K BPE trained on combined corpus</p>
+<p>We trained identical 125M parameter transformers on:</p>
+<ul>
+<li><strong>English</strong>: C4 corpus, English subset</li>
+<li><strong>French</strong>: C4 corpus, French subset</li>
+</ul>
+<p>All variables held constant:</p>
+<ul>
+<li>Architecture: GPT-2 style (12 layers, 768 hidden, 12 heads)</li>
+<li>Hyperparameters: lr=6e-4, batch=2, seq=512</li>
+<li>Random seed: 42</li>
+<li>Tokenizer: Joint 50K BPE trained on combined corpus</li>
+</ul>
 <p>Pre-registered on OSF (10.17605/OSF.IO/SJ48B) prior to data collection.</p>
 <h3 id="ech-results">3.2 Results</h3>
 <table>
@@ -177,8 +179,16 @@
 <h3 id="ech-interpretation">3.3 Interpretation</h3>
 <p>The 50x perplexity ratio and categorical difference in grammar acquisition cannot be explained by dataset artifacts—both corpora come from C4 with identical preprocessing. The difference is the language itself.</p>
 <p>French’s agreement redundancy provides dense structural signal:</p>
-<p><strong>French</strong>: “Les grandes portes sont ouvertes” - Les (plural), grandes (fem, plural), portes (fem, plural), sont (plural), ouvertes (fem, plural) - Five words independently confirm gender and number</p>
-<p><strong>English</strong>: “The big doors are open” - No explicit gender or number marking on most words - Structure must be inferred from word order</p>
+<p><strong>French</strong>: “Les grandes portes sont ouvertes”</p>
+<ul>
+<li>Les (plural), grandes (fem, plural), portes (fem, plural), sont (plural), ouvertes (fem, plural)</li>
+<li>Five words independently confirm gender and number</li>
+</ul>
+<p><strong>English</strong>: “The big doors are open”</p>
+<ul>
+<li>No explicit gender or number marking on most words</li>
+<li>Structure must be inferred from word order</li>
+</ul>
 <hr />
 <h2 id="ech-experiment-2-interleaved-frenchenglish">4. Experiment 2: Interleaved French+English</h2>
 <h3 id="ech-motivation">4.1 Motivation</h3>
@@ -231,9 +241,18 @@
 <h2 id="ech-experiment-3-rust-vs.-rustenglish">5. Experiment 3: Rust vs. Rust+English</h2>
 <h3 id="ech-motivation-1">5.1 Motivation</h3>
 <p>If English’s morphological poverty merely provides <em>less</em> signal, mixing it with a rich language should dilute but not dramatically harm learning. But if English creates <em>noise</em> that interferes with structural pattern recognition, we would expect active degradation.</p>
-<p>Rust provides an ideal test case: its type system includes explicit structural markers analogous to natural language morphology: - <strong>Lifetime annotations</strong> (<code>'a</code>): Must match across function signatures (like gender agreement) - <strong>Ownership markers</strong> (<code>&amp;</code>, <code>&amp;mut</code>, <code>Box&lt;T&gt;</code>): Redundant structural marking - <strong>Borrow checker</strong>: Grammar enforcer that rejects “ungrammatical” code</p>
+<p>Rust provides an ideal test case: its type system includes explicit structural markers analogous to natural language morphology:</p>
+<ul>
+<li><strong>Lifetime annotations</strong> (<code>'a</code>): Must match across function signatures (like gender agreement)</li>
+<li><strong>Ownership markers</strong> (<code>&amp;</code>, <code>&amp;mut</code>, <code>Box&lt;T&gt;</code>): Redundant structural marking</li>
+<li><strong>Borrow checker</strong>: Grammar enforcer that rejects “ungrammatical” code</li>
+</ul>
 <h3 id="ech-design-2">5.2 Design</h3>
-<p>We trained identical 125M transformers on: - <strong>Rust-only</strong>: Pure Rust code from The Stack - <strong>Rust+English</strong>: Rust code interleaved with English text (C4)</p>
+<p>We trained identical 125M transformers on:</p>
+<ul>
+<li><strong>Rust-only</strong>: Pure Rust code from The Stack</li>
+<li><strong>Rust+English</strong>: Rust code interleaved with English text (C4)</li>
+</ul>
 <p>Same architecture and hyperparameters as Experiment 1.</p>
 <p>Pre-registered on OSF prior to data collection.</p>
 <h3 id="ech-results-step-7000">5.3 Results (Step 7,000)</h3>
@@ -496,7 +515,12 @@
 <li><p><strong>Category-specific effects</strong>: In the Rust experiment, categories with explicit markers unique to Rust (borrow checker, mutability, expression syntax) showed the largest degradation. Categories shared with English-like syntax (basic type matching) showed no degradation.</p></li>
 </ol>
 <h3 id="ech-implications-for-multilingual-training">6.1 Implications for Multilingual Training</h3>
-<p>If English pollutes learning of structured languages, the field’s English-dominated corpora may be: - Harming performance on morphologically rich languages - Slowing acquisition of grammatical competence - Requiring more parameters to overcome interference</p>
+<p>If English pollutes learning of structured languages, the field’s English-dominated corpora may be:</p>
+<ul>
+<li>Harming performance on morphologically rich languages</li>
+<li>Slowing acquisition of grammatical competence</li>
+<li>Requiring more parameters to overcome interference</li>
+</ul>
 <h3 id="ech-implications-for-code-models">6.2 Implications for Code Models</h3>
 <p>Training code models on code+English (comments, documentation, natural language) may impair learning of programming language structure. Pure-code training might achieve better structural competence with less compute.</p>
 <h3 id="ech-scale-effects-a-conditional-factor">6.3 Scale Effects: A Conditional Factor</h3>
@@ -566,17 +590,17 @@
 <hr />
 <h2 id="ech-appendix-a-grammar-probes">Appendix A: Grammar Probes</h2>
 <h3 id="ech-a.1-french-grammar-probes">A.1 French Grammar Probes</h3>
-<p>[List of minimal pairs testing gender/number agreement]</p>
+<p>The full list of French minimal pairs testing gender and number agreement is archived in the <a href="https://doi.org/10.5281/zenodo.19443358">Zenodo replication package (10.5281/zenodo.19443358)</a>.</p>
 <h3 id="ech-a.2-english-grammar-probes">A.2 English Grammar Probes</h3>
-<p>[List of minimal pairs testing subject-verb agreement]</p>
+<p>The full list of English minimal pairs testing subject-verb agreement is archived in the <a href="https://doi.org/10.5281/zenodo.19443358">Zenodo replication package (10.5281/zenodo.19443358)</a>.</p>
 <h3 id="ech-a.3-rust-structural-probes">A.3 Rust Structural Probes</h3>
-<p>[List of minimal pairs testing lifetimes, ownership, borrow checking, mutability, expression syntax]</p>
+<p>The full list of Rust minimal pairs testing lifetimes, ownership, borrow checking, mutability, and expression syntax is archived in the <a href="https://doi.org/10.5281/zenodo.19443358">Zenodo replication package (10.5281/zenodo.19443358)</a>.</p>
 <hr />
 <h2 id="ech-appendix-b-training-details">Appendix B: Training Details</h2>
-<p>[Full hyperparameters, hardware, training curves]</p>
+<p>Full hyperparameters, hardware specifications, and training curves are archived in the <a href="https://doi.org/10.5281/zenodo.19443358">Zenodo replication package (10.5281/zenodo.19443358)</a>.</p>
 <hr />
-<p><em>Pre-registration: OSF 10.17605/OSF.IO/SJ48B</em></p>
-<p><em>Code and data: [repository URL]</em></p>
+<p><em>Pre-registration: <a href="https://doi.org/10.17605/OSF.IO/SJ48B">OSF 10.17605/OSF.IO/SJ48B</a></em></p>
+<p><em>Code and data: <a href="https://doi.org/10.5281/zenodo.19443358">https://doi.org/10.5281/zenodo.19443358</a> (training logs: <a href="https://github.com/adamzwasserman/fractal-language">https://github.com/adamzwasserman/fractal-language</a>)</em></p>
 
 <h2>Identifiers</h2>
 

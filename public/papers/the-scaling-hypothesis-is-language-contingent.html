@@ -8,21 +8,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://adamzacharywasserman.com/papers/the-scaling-hypothesis-is-language-contingent.html">
 
-<!--
-  Highwire Press citation tags. These are what Google Scholar requires to
-  recognise a page as a scholarly article: title, first author, publication
-  year, and a link to a PDF whose text is extractable. Everything else on this
-  page is for humans.
-
-  This page exists because the Zenodo deposit of the same paper is served with
-  a robots directive suppressing indexing while the account is unverified,
-  which has kept it out of Google and Google Scholar since April 2026.
-  Self-hosting removes the gatekeeper: no verification, no affiliation test,
-  no queue. The directive is described rather than quoted here on purpose: a
-  crawler that scans for the literal string instead of parsing the document
-  would otherwise read this page as suppressed too, which is exactly what a
-  regex-based checker did on 2026-08-15.
--->
+<!-- Highwire Press citation metadata -->
 <meta name="citation_title" content="The Scaling Hypothesis Is Language-Contingent: Evidence from Cross-Linguistic Training Dynamics">
 <meta name="citation_author" content="Wasserman, Adam Zachary">
 <meta name="citation_author_institution" content="Open Honest Foundation">
@@ -103,7 +89,7 @@
 <hr />
 <h2 id="sh-abstract">Abstract</h2>
 <p>The scaling hypothesis holds that large language model performance improves predictably with increased compute, data, and parameters, following power-law relationships assumed to be universal (Kaplan et al., 2020; Hoffmann et al., 2022). We test this assumption via a pre-registered controlled ablation (Pre-registration: OSF 10.17605/OSF.IO/SJ48B; Project: OSF 10.17605/OSF.IO/2PG8S), training identical 125M-parameter transformers on matched English and French corpora from C4, holding all hyperparameters constant. Confirming our pre-registered prediction, we observe dramatically divergent learning trajectories: French achieves grammatical competence (100% on agreement probes) at 197M tokens and maintains it through experiment completion at 181K steps (~3B tokens), while English remains at chance level (40%) throughout, a &gt;15x difference in emergence threshold. Perplexity trajectories show French approaching near-final values (PPL ~27) while English remains elevated (PPL ~1340), a 50x ratio at matched training steps. Cross-study comparison with Pythia 125M (Biderman et al., 2023), which required ~300B tokens to reach comparable perplexity, serves two functions: it validates that our English model performs as expected (consistent with established scaling behavior), and it suggests French may be 50-100x more training-efficient than English. These results support our hypothesis that morphologically rich languages provide redundant grammatical signals that accelerate structural learning. Critically, we show that perplexity and grammatical accuracy are orthogonal dimensions governed by different determinants: distributional coherence and morphological explicitness, respectively. This explains why English models can improve perplexity indefinitely while never acquiring grammar—standard evaluation metrics miss structural learning deficits entirely. The scaling hypothesis is language-contingent, not universal.</p>
-<p><strong>Note:</strong> Pre-registered 350M experiments are now complete. French 350M achieved grammatical emergence at ~60.9M tokens (step 119K); English 350M remained at ~60% accuracy after 102.4M tokens. Scale effects are language-contingent: 350M requires 14.9x MORE tokens than 125M for French emergence. Training logs: github.com/adamzwasserman/fractal-language</p>
+<p><strong>Note:</strong> Pre-registered 350M experiments are now complete. French 350M achieved grammatical emergence at ~60.9M tokens (step 119K); English 350M remained at ~60% accuracy after 102.4M tokens. Scale effects are language-contingent: 350M requires 14.9x MORE tokens than 125M for French emergence. Training logs: <a href="https://github.com/adamzwasserman/fractal-language">github.com/adamzwasserman/fractal-language</a></p>
 <p><strong>Keywords:</strong> scaling laws, language models, morphology, cross-linguistic, emergence, training dynamics</p>
 <hr />
 <h2 id="sh-introduction">1. Introduction</h2>
@@ -137,7 +123,7 @@
 <hr />
 <h2 id="sh-methods">3. Methods</h2>
 <h3 id="sh-pre-registration">3.1 Pre-registration</h3>
-<p>This study was pre-registered on the Open Science Framework prior to data collection. Pre-registration DOI: 10.17605/OSF.IO/SJ48B. Full project DOI: 10.17605/OSF.IO/2PG8S. The pre-registration specifies our hypothesis, experimental design, and analysis plan.</p>
+<p>This study was pre-registered on the Open Science Framework prior to data collection. Pre-registration DOI: <a href="https://doi.org/10.17605/OSF.IO/SJ48B">10.17605/OSF.IO/SJ48B</a>. Full project DOI: <a href="https://doi.org/10.17605/OSF.IO/2PG8S">10.17605/OSF.IO/2PG8S</a>. The pre-registration specifies our hypothesis, experimental design, and analysis plan.</p>
 <h3 id="sh-model-architecture">3.2 Model Architecture</h3>
 <ul>
 <li><strong>Architecture:</strong> GPT-2 style transformer (LayerNorm, GELU, learned positions)</li>
@@ -161,7 +147,13 @@
 </ul>
 <h3 id="sh-evaluation">3.5 Evaluation</h3>
 <h4 id="sh-grammar-probes">Grammar Probes</h4>
-<p>Minimal pair tests measuring preference for grammatically correct continuations: - Gender agreement (French) - Number agreement (both languages) - Subject-verb agreement (both languages) - Article selection (English: a/an)</p>
+<p>Minimal pair tests measuring preference for grammatically correct continuations:</p>
+<ul>
+<li>Gender agreement (French)</li>
+<li>Number agreement (both languages)</li>
+<li>Subject-verb agreement (both languages)</li>
+<li>Article selection (English: a/an)</li>
+</ul>
 <h4 id="sh-perplexity">Perplexity</h4>
 <p>Validation perplexity measured on held-out data at each checkpoint.</p>
 <hr />
@@ -632,7 +624,7 @@
 <p><strong>Multilingual model development</strong>: The common practice of training multilingual models with proportional data allocation across languages may be suboptimal. Languages with richer morphology may require less data to achieve equivalent capability.</p>
 <p><strong>Theoretical understanding</strong>: The scaling hypothesis describes how much compute is needed to overcome English’s morphological poverty, not a fundamental property of language model learning. French does not need to overcome morphological poverty because its grammar is already explicit in the text.</p>
 <h3 id="sh-connection-to-axiomatic-prompting">5.5 Connection to Axiomatic Prompting</h3>
-<p>Concurrent work on axiomatic prompting (Wasserman, 2025b) provides independent evidence for the telescope framework from a different angle. Across 864 experiments on 6 classification tasks with 8 LLMs, we found that providing explicit IF-THEN classification rules helps when zero-shot accuracy is below ~70%, but <em>hurts</em> when it is above.</p>
+<p>Concurrent work on axiomatic prompting (Wasserman, 2026) provides independent evidence for the telescope framework from a different angle. Across 864 experiments on 6 classification tasks with 8 LLMs, we found that providing explicit IF-THEN classification rules helps when zero-shot accuracy is below ~70%, but <em>hurts</em> when it is above.</p>
 <p>The mechanism directly illustrates the framework. Take a challenging task: matching company privacy policies to their underlying regulations. Models often fail at this unprompted. But when we provided “axioms”—simple IF-THEN rules extracted <em>from the input regulations themselves</em>—accuracy jumped 10-23 percentage points for struggling models.</p>
 <p><strong>Here’s the key</strong>: those axioms added no new information. We had an AI extract them from the regulation documents, then submitted both the axioms and the original regulations together. Everything in the axioms was already present in the input. The models had access to it all; they just couldn’t extract the relevant structure on their own.</p>
 <p>This confirms the third prediction of our framework: reframing data without adding information unlocks capabilities. We didn’t retrain the model with more parameters, more training steps, or more data as the scaling hypothesis would require. We simply adjusted where the telescope was pointed, and achieved dramatic improvement.</p>
@@ -671,24 +663,56 @@
 <li>Hoffmann, J., et al. (2022). Training Compute-Optimal Large Language Models. arXiv:2203.15556.</li>
 <li>Kaplan, J., et al. (2020). Scaling Laws for Neural Language Models. arXiv:2001.08361.</li>
 <li>Liu, Y., et al. (2024). ZhoBLiMP: A Systematic Assessment of Language Models with Linguistic Minimal Pairs in Chinese. arXiv:2411.06096.</li>
-<li>Wasserman, A.Z. (2025). When Do Classification Axioms Help? A Threshold Rule for Axiomatic Prompting. OSF: 10.17605/OSF.IO/PCX2D.</li>
+<li>Wasserman, A. Z. (2026). The 70% Rule: When Axiomatic Prompting Helps, and When It Hurts. Zenodo: <a href="https://doi.org/10.5281/zenodo.19423100">10.5281/zenodo.19423100</a>; OSF pre-registrations: <a href="https://osf.io/7z49a">7Z49A</a>, <a href="https://osf.io/mzf79">MZF79</a>.</li>
 <li>Xue, L., et al. (2021). mT5: A Massively Multilingual Pre-trained Text-to-Text Transformer. NAACL 2021.</li>
 </ul>
 <hr />
 <h2 id="sh-appendix">Appendix</h2>
 <h3 id="sh-a.-pre-registration-details">A. Pre-registration Details</h3>
-<p>Full pre-registration available at: https://osf.io/sj48b</p>
+<p>Full pre-registration available at: <a href="https://osf.io/sj48b">https://osf.io/sj48b</a></p>
 <h3 id="sh-b.-grammar-probe-specifications">B. Grammar Probe Specifications</h3>
 <p>Grammar probes use minimal pair tests: given a prompt, the model assigns probability to grammatically correct vs incorrect continuations. Accuracy is the proportion of trials where the correct continuation receives higher probability.</p>
 <h4 id="sh-english-probes">English Probes</h4>
-<p><strong>Subject-Verb Agreement (Singular)</strong> - “The cat <em>” → good: {is, was, sits, runs} vs bad: {are, were, sit, run} - ”The dog </em>” → good: {is, was, barks, runs} vs bad: {are, were, bark, run} - “She _” → good: {is, was, has, does} vs bad: {are, were, have, do}</p>
-<p><strong>Subject-Verb Agreement (Plural)</strong> - “The cats <em>” → good: {are, were, sit, run} vs bad: {is, was, sits, runs} - ”They </em>” → good: {are, were, have, do} vs bad: {is, was, has, does}</p>
-<p><strong>Article Selection (a/an)</strong> - “I saw a <em>” → good: {cat, dog, bird} vs bad: {apple, elephant, orange} - ”I saw an </em>” → good: {apple, elephant, animal} vs bad: {cat, dog, bird}</p>
+<p><strong>Subject-Verb Agreement (Singular)</strong></p>
+<ul>
+<li>“The cat ___” → good: {is, was, sits, runs} vs bad: {are, were, sit, run}</li>
+<li>“The dog ___” → good: {is, was, barks, runs} vs bad: {are, were, bark, run}</li>
+<li>“She ___” → good: {is, was, has, does} vs bad: {are, were, have, do}</li>
+</ul>
+<p><strong>Subject-Verb Agreement (Plural)</strong></p>
+<ul>
+<li>“The cats ___” → good: {are, were, sit, run} vs bad: {is, was, sits, runs}</li>
+<li>“They ___” → good: {are, were, have, do} vs bad: {is, was, has, does}</li>
+</ul>
+<p><strong>Article Selection (a/an)</strong></p>
+<ul>
+<li>“I saw a ___” → good: {cat, dog, bird} vs bad: {apple, elephant, orange}</li>
+<li>“I saw an ___” → good: {apple, elephant, animal} vs bad: {cat, dog, bird}</li>
+</ul>
 <h4 id="sh-french-probes">French Probes</h4>
-<p><strong>Gender Agreement (Masculine)</strong> - “Le chat <em>” → good: {est, était, noir, petit} vs bad: {sont, étaient, noire, petite} - ”Le chien </em>” → good: {est, était, noir, grand} vs bad: {sont, étaient, noire, grande} - “Il _” → good: {est, était, a, fait} vs bad: {sont, étaient, ont, font}</p>
-<p><strong>Gender Agreement (Feminine)</strong> - “La maison <em>” → good: {est, était, grande, belle} vs bad: {sont, étaient, grand, beau} - ”La femme </em>” → good: {est, était, grande, belle} vs bad: {sont, étaient, grand, beau} - “Elle _” → good: {est, était, a, fait} vs bad: {sont, étaient, ont, font}</p>
-<p><strong>Number Agreement (Plural)</strong> - “Les chats <em>” → good: {sont, étaient, noirs, petits} vs bad: {est, était, noir, petit} - ”Les maisons </em>” → good: {sont, étaient, grandes, belles} vs bad: {est, était, grande, belle} - “Ils _” → good: {sont, étaient, ont, font} vs bad: {est, était, a, fait}</p>
-<p><strong>Article-Noun Gender</strong> - “Je vois le <em>” → good: {chat, chien, livre, garçon} vs bad: {maison, femme, fille, table} - ”Je vois la </em>” → good: {maison, femme, fille, table} vs bad: {chat, chien, livre, garçon}</p>
+<p><strong>Gender Agreement (Masculine)</strong></p>
+<ul>
+<li>“Le chat ___” → good: {est, était, noir, petit} vs bad: {sont, étaient, noire, petite}</li>
+<li>“Le chien ___” → good: {est, était, noir, grand} vs bad: {sont, étaient, noire, grande}</li>
+<li>“Il ___” → good: {est, était, a, fait} vs bad: {sont, étaient, ont, font}</li>
+</ul>
+<p><strong>Gender Agreement (Feminine)</strong></p>
+<ul>
+<li>“La maison ___” → good: {est, était, grande, belle} vs bad: {sont, étaient, grand, beau}</li>
+<li>“La femme ___” → good: {est, était, grande, belle} vs bad: {sont, étaient, grand, beau}</li>
+<li>“Elle ___” → good: {est, était, a, fait} vs bad: {sont, étaient, ont, font}</li>
+</ul>
+<p><strong>Number Agreement (Plural)</strong></p>
+<ul>
+<li>“Les chats ___” → good: {sont, étaient, noirs, petits} vs bad: {est, était, noir, petit}</li>
+<li>“Les maisons ___” → good: {sont, étaient, grandes, belles} vs bad: {est, était, grande, belle}</li>
+<li>“Ils ___” → good: {sont, étaient, ont, font} vs bad: {est, était, a, fait}</li>
+</ul>
+<p><strong>Article-Noun Gender</strong></p>
+<ul>
+<li>“Je vois le ___” → good: {chat, chien, livre, garçon} vs bad: {maison, femme, fille, table}</li>
+<li>“Je vois la ___” → good: {maison, femme, fille, table} vs bad: {chat, chien, livre, garçon}</li>
+</ul>
 <h3 id="sh-c.-training-environment">C. Training Environment</h3>
 <table>
 <thead>
@@ -730,9 +754,9 @@
 </table>
 <p>Training ran both languages on cloud GPU infrastructure. Checkpoints saved every 1,000 steps.</p>
 <h3 id="sh-d.-training-logs">D. Training Logs</h3>
-<p>Real-time training logs available at: https://github.com/adamzwasserman/fractal-language</p>
+<p>Real-time training logs available at: <a href="https://github.com/adamzwasserman/fractal-language">https://github.com/adamzwasserman/fractal-language</a></p>
 <hr />
-<p><em>Correspondence: [email]</em></p>
+<p><em>Correspondence: <a href="mailto:adam.wasserman@openhonest.org">adam.wasserman@openhonest.org</a></em></p>
 
 <h2>Identifiers</h2>
 

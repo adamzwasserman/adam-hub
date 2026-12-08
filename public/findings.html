@@ -16,8 +16,6 @@
 <meta property="og:description" content="Short empirical notes: a measurement, what it does and does not support, and the caveats attached to the finding rather than left in a reply.">
 <meta property="og:url" content="https://adamzacharywasserman.com/findings.html">
 <meta property="og:site_name" content="Adam Zachary Wasserman">
-<meta property="profile:first_name" content="Adam">
-<meta property="profile:last_name" content="Wasserman">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Findings — Adam Zachary Wasserman">
@@ -26,9 +24,9 @@
 <meta name="twitter:image" content="https://adamzacharywasserman.com/dialect-drift-card.png">
 
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<noscript><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"></noscript>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&family=Literata:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="style.css?v=2">
 
 <script type="application/ld+json">
@@ -42,7 +40,7 @@
       "givenName": "Adam",
       "additionalName": "Zachary",
       "familyName": "Wasserman",
-      "url": "https://adamzacharywasserman.com",
+      "url": "https://adamzacharywasserman.com/",
       "identifier": [
         {
           "@type": "PropertyValue",
@@ -89,7 +87,9 @@
         "https://www.linkedin.com/in/adam-zachary-wasserman/",
         "https://www.amazon.com/stores/author/B07Y154YCS",
         "https://ssrn.com/author=12354888",
-        "https://zenodo.org/communities/open-honest"
+        "https://zenodo.org/communities/open-honest",
+        "https://openhonest.org",
+        "https://scholar.google.com/citations?user=cCplXecAAAAJ"
       ],
       "address": {
         "@type": "PostalAddress",
@@ -175,12 +175,29 @@
     },
     {
       "@type": "ScholarlyArticle",
-      "name": "Process Discipline",
+      "name": "Process Discipline as the Key Variable in AI-Assisted Enterprise Software Development: A Natural Experiment",
       "author": {"@id": "https://adamzacharywasserman.com/#person"},
-      "datePublished": "2026",
+      "datePublished": "2026-03-31",
       "identifier": "10.5281/zenodo.19355460",
       "url": "https://doi.org/10.5281/zenodo.19355460",
-      "description": "Methodological preprint on pre-registered empirical practice for AI-assisted enterprise software development."
+      "description": "Observational natural experiment on two enterprise applications: the same team and AI tools satisfied 18 of 18 enterprise quality dimensions under a structured SDLC and 2 of 18 when process authority moved to non-technical stakeholders."
+    },
+    {
+      "@type": "ScholarlyArticle",
+      "name": "Right Tool, Right Job: Native-Language Evaluation, Tokenizer Sensitivity, and Methodological Findings from a French-Only BabyLM",
+      "author": [
+        {"@id": "https://adamzacharywasserman.com/#person"},
+        {"@type": "Person", "name": "David Beauchemin"}
+      ],
+      "datePublished": "2026-10",
+      "identifier": "10.18653/2026.babylm-main.30",
+      "url": "https://doi.org/10.18653/2026.babylm-main.30",
+      "sameAs": [
+        "https://aclanthology.org/2026.babylm-main.30/",
+        "https://arxiv.org/abs/2609.17435",
+        "https://adamzacharywasserman.com/papers/right-tool-right-job.html"
+      ],
+      "description": "A 125M-parameter GPT-2 pretrained on 92 million words of French for the BabyLM 2026 Strict track, scoring 85.97% on a native Quebec-French grammatical benchmark. Published in the Proceedings of the Second BabyLM Workshop, EMNLP 2026."
     },
     {
       "@type": "SoftwareSourceCode",
@@ -232,7 +249,7 @@
   <nav class="hub__nav" aria-label="Sections">
     <a href="/">Home</a>
     <a href="/research.html">Research</a>
-    <a href="/findings.html">Findings</a>
+    <a href="/findings.html" aria-current="page">Findings</a>
     <a href="/dialect-drift.html">Dialect Drift</a>
     <a href="/apophatic-engineering.html">Apophatic Engineering</a>
   </nav>
@@ -252,14 +269,16 @@
   --claude:#2a78d6; --copilot:#eb6834; --unattr:#1baf7a;
   --band-in:rgba(11,11,11,.085); --band-us:rgba(11,11,11,.035);
   --tip-bg:#0b0b0b; --tip-ink:#fcfcfb;}
-.rd-wrap{color-scheme: dark;
+@media (prefers-color-scheme: dark){
+  .rd-wrap:not([data-theme="light"]){color-scheme: dark;
     --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7;
     --muted:#898781; --grid:#2c2c2a; --axis:#383835;
     --border:rgba(255,255,255,.10);
     --claude:#3987e5; --copilot:#d95926; --unattr:#199e70;
     --band-in:rgba(255,255,255,.10); --band-us:rgba(255,255,255,.045);
     --tip-bg:#fcfcfb; --tip-ink:#0b0b0b;}
-.rd-wrap{color-scheme: dark;
+}
+.rd-wrap[data-theme="dark"]{color-scheme: dark;
   --page:#0d0d0d; --surface:#1a1a19; --ink:#ffffff; --ink2:#c3c2b7;
   --muted:#898781; --grid:#2c2c2a; --axis:#383835;
   --border:rgba(255,255,255,.10);
@@ -296,7 +315,7 @@
 .rd-wrap .tip{position:fixed; pointer-events:none; z-index:10; background:var(--tip-bg); color:var(--tip-ink);
   font-family:"IBM Plex Mono",monospace; font-size:12px; line-height:1.45; padding:7px 10px;
   border-radius:6px; opacity:0; transition:opacity .12s; max-width:260px}
-.rd-wrap .tip{transition:none}
+@media (prefers-reduced-motion: reduce){ .rd-wrap .tip{transition:none} }
 .rd-wrap .notes{max-width:72ch; color:var(--ink2); font-size:14px}
 .rd-wrap .notes h2{font-family:"Fraunces",Georgia,serif; color:var(--ink); font-weight:600; font-size:22px; margin:0 0 10px}
 .rd-wrap .notes p{margin:0 0 10px}
@@ -596,7 +615,7 @@ function hover(target, html){
 </script>
 
 
-  <p class="hub__item-desc">Unpublished note, August 2026. Not pre-registered. It measures how text is built, not who wrote it, and it makes no claim about any group of people.</p>
+  <p class="hub__item-desc">Exploratory baseline analysis of 153,448 GitHub texts (August 2026), paired with pre-registered follow-up tests (model-origin gate, reading-cost prediction, and German-located control cohort) archived on <a href="https://osf.io/ctj3b/">OSF (ctj3b)</a>. It measures how text is built, not who wrote it, and it makes no claim about any group of people. See the <a href="/dialect-drift.html">Dialect Drift definition page</a> and the <a href="/dialect-drift-report.html">full report</a>.</p>
 
 <footer class="hub__contact">
     <ul class="hub__contact-list">

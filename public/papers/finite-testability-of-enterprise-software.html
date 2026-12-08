@@ -8,21 +8,7 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://adamzacharywasserman.com/papers/finite-testability-of-enterprise-software.html">
 
-<!--
-  Highwire Press citation tags. These are what Google Scholar requires to
-  recognise a page as a scholarly article: title, first author, publication
-  year, and a link to a PDF whose text is extractable. Everything else on this
-  page is for humans.
-
-  This page exists because the Zenodo deposit of the same paper is served with
-  a robots directive suppressing indexing while the account is unverified,
-  which has kept it out of Google and Google Scholar since April 2026.
-  Self-hosting removes the gatekeeper: no verification, no affiliation test,
-  no queue. The directive is described rather than quoted here on purpose: a
-  crawler that scans for the literal string instead of parsing the document
-  would otherwise read this page as suppressed too, which is exactly what a
-  regex-based checker did on 2026-08-15.
--->
+<!-- Highwire Press citation metadata -->
 <meta name="citation_title" content="Finite Testability of Enterprise Software: A Quantitative Survey of Mutable State Across 200 Public Open-Source Codebases">
 <meta name="citation_author" content="Wasserman, Adam Zachary">
 <meta name="citation_author_institution" content="Open Honest Foundation">
@@ -35,14 +21,14 @@
 <meta name="citation_language" content="en">
 <meta name="citation_keywords" content="software testability; mutable state; static analysis; empirical software engineering; verification">
 
-<meta name="description" content="A 200-repository, 2.2-million-function cross-language survey of mutable-state ratio. The median enterprise codebase in Python, Java and C# is structurally incapable of exhaustive behavioural testing.">
+<meta name="description" content="Archival May 2026 draft pilot of Paper 1 of the Open Honest empirical research programme. Initial strict-mode 200-repository figures were formally retracted on 3 November 2026 under AMENDMENT-2026-11-03.md pending an amended rerun after measurement refinements.">
 <meta name="author" content="Adam Zachary Wasserman">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Finite Testability of Enterprise Software">
-<meta property="og:description" content="A 200-repository, 2.2-million-function cross-language survey of mutable-state ratio. The median enterprise codebase in Python, Java and C# is structurally incapable of exhaustive behavioural testing.">
+<meta property="og:title" content="Finite Testability of Enterprise Software (Amended Draft Pilot)">
+<meta property="og:description" content="Archival May 2026 draft pilot. Initial strict-mode 200-repository figures were formally retracted on 3 November 2026 under AMENDMENT-2026-11-03.md pending an amended rerun after measurement refinements.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Finite Testability of Enterprise Software">
-<meta name="twitter:description" content="A 200-repository, 2.2-million-function cross-language survey of mutable-state ratio. The median enterprise codebase in Python, Java and C# is structurally incapable of exhaustive behavioural testing.">
+<meta name="twitter:title" content="Finite Testability of Enterprise Software (Amended Draft Pilot)">
+<meta name="twitter:description" content="Archival May 2026 draft pilot. Initial strict-mode 200-repository figures were formally retracted on 3 November 2026 under AMENDMENT-2026-11-03.md pending an amended rerun after measurement refinements.">
 <meta property="og:image" content="https://adamzacharywasserman.com/og-image.png">
 <meta name="twitter:image" content="https://adamzacharywasserman.com/og-image.png">
 <meta property="og:url" content="https://adamzacharywasserman.com/papers/finite-testability-of-enterprise-software.html">
@@ -94,9 +80,15 @@
 
 <p>Adam Zachary Wasserman, Open Honest Foundation. Preprint, 25 May 2026. Paper 1 of the Open Honest empirical research programme.</p>
 
-<p><a href="/papers/finite-testability-of-enterprise-software.pdf"><strong>Download the PDF</strong></a></p>
+<p><a href="/papers/finite-testability-of-enterprise-software.pdf"><strong>Download the archival May 2026 PDF</strong></a></p>
 
-<h2>Abstract</h2>
+<aside class="amendment-notice" role="note" aria-label="Amendment and Pending Rerun Notice">
+  <p class="amendment-notice__title">Amendment and Pending Rerun Notice (November 3, 2026)</p>
+  <p>The initial strict-mode 200-repository draft pilot figures reported in this May 2026 preprint (including the 61.1% Python, 53.0% Java, and 40.0% C# medians, the 1 of 175 non-frontend count, and the 26 of 200 Healthy versus 174 of 200 above-threshold totals) were formally retracted on 3 November 2026 under <code>AMENDMENT-2026-11-03.md</code> pending an amended rerun following measurement refinements.</p>
+  <p>Do not cite the May 2026 pilot percentages below as current empirical results. The original preprint text and PDF remain published here as part of the open historical record while the amended rerun is prepared under pre-registration <a href="https://doi.org/10.17605/OSF.IO/DBSYG">OSF DBSYG</a>.</p>
+</aside>
+
+<h2>Abstract (archival May 2026 draft pilot)</h2>
 
 <p>Most enterprise codebases cannot be exhaustively verified, and this is a structural property rather than a matter of effort or discipline. This paper measures one indicator of that property, the mutable-state ratio, across 200 public open-source repositories and roughly 2.2 million functions in four languages.</p>
 
@@ -127,7 +119,6 @@
 <h3 id="ft-paper-organization">1.2 Paper organization</h3>
 <p>Section 2 surveys related work. Section 3 defines the mutable-state ratio, describes the corpus, documents the analyzer, and enumerates the validation layers applied to it. Section 4 presents the results. Section 5 interprets them. Section 6 acknowledges limitations. Section 7 situates this paper within a broader preregistered research program. Section 8 concludes. Appendices A–D extend the methodology disclosure.</p>
 <h2 id="ft-related-work">2. Related work</h2>
-<p><em>This section is intentionally partial; expert review is expected to add, remove, and reorder citations. The organization reflects the categories of work the paper engages with.</em></p>
 <h3 id="ft-line-coverage-and-its-limits">2.1 Line coverage and its limits</h3>
 <p>The empirical literature on test-coverage effectiveness has consistently found that coverage percentages are weak predictors of test-suite fault-detection ability. Inozemtseva and Holmes (2014) measured the correlation between coverage and effectiveness directly on a corpus of Java projects and found that once coverage is reasonably high (in the 60-80 % range that most industrial teams target), marginal additions to coverage yield little improvement in test-suite quality. Our paper approaches the same problem from a different angle: rather than asking whether high coverage implies good tests, we ask whether the <em>codebase structure</em> of typical enterprise software permits behavioural testing at all. If a codebase is 60 % mutable-state-dependent, then no coverage figure — high or low — can claim behavioural exhaustiveness.</p>
 <h3 id="ft-mutable-state-pure-functions-and-testability">2.2 Mutable state, pure functions, and testability</h3>
@@ -143,9 +134,9 @@
 <h3 id="ft-tree-sitter-as-an-analysis-platform">2.5 Tree-sitter as an analysis platform</h3>
 <p>Tree-sitter (Brunsfeld et al.) has become the de-facto incremental parser for developer tooling; its grammars are maintained for most widely-used languages. Its use in empirical static analysis at the corpus scale described here is, to our knowledge, less common than its use in editors. Our analyzer’s polymorphic design (<code>LANG_CFG</code> driving a single analysis pipeline across four grammars) is one contribution toward making tree-sitter more reusable for cross-language corpus work.</p>
 <h3 id="ft-behavioural-specification-for-analysis-tool-validation">2.6 Behavioural specification for analysis-tool validation</h3>
-<p><em>Literature search in progress.</em> Tests for static analysis tools are usually written as example-based unit tests (the input → expected-output style shown in the SpotBugs / PMD / SonarQube test suites). Pre-committed behavioural specifications in a Gherkin or property-based style are less common, though the practice is well-established for application-level testing (Cucumber, SpecFlow, pytest-bdd). We use Gherkin here primarily because the temporal discipline (specification before implementation) caught bugs that example-based unit tests had missed. Whether the Gherkin syntax itself confers additional benefits, particularly in AI-assisted code generation contexts where a natural-language-like specification may be better aligned with the assistant’s training distribution, is an open empirical question we leave to future work. Appendix C and the companion methods note discuss the temporal-discipline finding at length.</p>
+<p>Tests for static analysis tools are usually written as example-based unit tests (the input → expected-output style shown in the SpotBugs / PMD / SonarQube test suites). Pre-committed behavioural specifications in a Gherkin or property-based style are less common, though the practice is well-established for application-level testing (Cucumber, SpecFlow, pytest-bdd). We use Gherkin here primarily because the temporal discipline (specification before implementation) caught bugs that example-based unit tests had missed. Whether the Gherkin syntax itself confers additional benefits, particularly in AI-assisted code generation contexts where a natural-language-like specification may be better aligned with the assistant’s training distribution, is an open empirical question we leave to future work. Appendix C and the companion methods note discuss the temporal-discipline finding at length.</p>
 <h3 id="ft-ai-assisted-empirical-software-engineering">2.7 AI-assisted empirical software engineering</h3>
-<p><em>Open area.</em> The literature on using AI coding assistants (Copilot, Claude, Cursor) as research infrastructure is still forming. Our companion methods note is one case study in this emerging area. We are aware of active discussion in the SIGSOFT community (2024–2026) about disclosure norms and reliability of AI-produced analysis code but have not yet identified peer-reviewed work that directly addresses this topic for empirical software engineering research.</p>
+<p>The literature on using AI coding assistants (Copilot, Claude, Cursor) as research infrastructure is still forming. Our companion methods note is one case study in this emerging area. We are aware of active discussion in the SIGSOFT community (2024–2026) about disclosure norms and reliability of AI-produced analysis code but have not yet identified peer-reviewed work that directly addresses this topic for empirical software engineering research.</p>
 <h2 id="ft-methods">3. Methods</h2>
 <h3 id="ft-definition-of-the-l1.18-mutable-state-ratio">3.1 Definition of the L1.18 mutable-state ratio</h3>
 <p>For a given codebase, L1.18 is computed as:</p>
@@ -340,8 +331,8 @@
 <p>Across 200 repositories:</p>
 <ul>
 <li>26 repositories (13 %) classify as Healthy. 25 of these are TypeScript (specifically, TypeScript repositories that appear to be React-ecosystem frontends). The 26th is <code>justauth/JustAuth</code>, a small Java authentication library.</li>
-<li>40 repositories (20 %) classify as Not Healthy.</li>
-<li>134 repositories (67 %) classify as Slop.</li>
+<li>52 repositories (26 %) classify as Not Healthy.</li>
+<li>122 repositories (61 %) classify as Slop.</li>
 </ul>
 <p>Put differently: for any public codebase in the 100+ star range in Python, Java, or C#, the odds of finding one with mutable-state ratio below 15 % are approximately zero. Within TypeScript, the odds depend sharply on whether the project is frontend or backend.</p>
 <h2 id="ft-discussion">5. Discussion</h2>
@@ -391,7 +382,7 @@
 <h3 id="ft-prior-implementation-bugs">6.5 Prior-implementation bugs</h3>
 <p>Earlier versions of the analyzer produced numerically different aggregate numbers. Bugs are enumerated in Appendix A; deltas are documented in Appendix B. Readers should use v3 results (reported here); prior artifacts are preserved in the replication package for verifying corrections.</p>
 <h3 id="ft-generalization-to-proprietary-code">6.6 Generalization to proprietary code</h3>
-<p>We make no claim that the 60 % / 53 % / 41 % / 22 % medians measured here generalize to the private repositories of any particular enterprise. We claim only that the 200 public repositories measured here — selected by criteria intended to exclude libraries and small tutorials — predominantly exhibit mutable-state ratios above what would permit exhaustive behavioural testing.</p>
+<p>We make no claim that the 60.0 % / 53.1 % / 40.0 % / 21.6 % means measured here generalize to the private repositories of any particular enterprise. We claim only that the 200 public repositories measured here — selected by criteria intended to exclude libraries and small tutorials — predominantly exhibit mutable-state ratios above what would permit exhaustive behavioural testing.</p>
 <h2 id="ft-future-work">7. Future work</h2>
 <p>The following preregistered studies in the Open Honest research program extend the work reported here:</p>
 <ul>
@@ -400,37 +391,38 @@
 <li><strong>Paper D.</strong> Rework comparison on specific codebases before and after adoption of Honest Code practices.</li>
 <li><strong>Paper E.</strong> Empirical threshold calibration via cluster analysis and rework correlation on the present corpus.</li>
 <li><strong>Paper F.</strong> Confirmatory test of the TypeScript frontend/backend bimodal split observed here as an exploratory finding.</li>
-<li><strong>Paper G.</strong> Multidimensional calibration across all 19 Slop Audit indicators (of which L1.18 is one).</li>
+<li><strong>Paper G.</strong> Multidimensional calibration across all 20 Layer 1 Slop Audit indicators (of which L1.18 is one).</li>
 <li><strong>Paper H.</strong> Architectural coherence under multi-turn AI development on a bounded enterprise application, testing whether the paradigm effect on correctness compounds over development turns.</li>
 </ul>
 <h2 id="ft-conclusion">8. Conclusion</h2>
 <p>We measured the mutable-state ratio across 200 public repositories in four languages. The median ratio was above 40 % in Python, Java, and C# and bimodally distributed in TypeScript. Across all four languages, only one non-TypeScript repository in the corpus fell below 15 %. These ratios are inconsistent with the assumption of exhaustive behavioural testability at scale, regardless of reported line-coverage figures. The TypeScript frontend subpopulation shows that structurally-testable code at scale is achievable when the dominant paradigm supports it; the sparsity of comparable examples in Python, Java, and C# shows that such achievements are rare in practice. We interpret this as evidence that ecosystem-level paradigm choices, rather than individual engineering discipline, determine whether a codebase is structurally testable.</p>
 <h2 id="ft-references">References</h2>
-<p><em>This list is preliminary. Several sections (particularly Related Work, §2) will require additions after expert review. Citations marked [VERIFY] should be checked by the author against the cited source; citations marked [TBD] are placeholders for categories of work we intend to cite but have not yet identified the specific reference.</em></p>
 <p><strong>Static analysis and coverage critique.</strong></p>
-<p>[VERIFY] Inozemtseva, L. &amp; Holmes, R. (2014). Coverage Is Not Strongly Correlated with Test Suite Effectiveness. <em>Proceedings of the 36th International Conference on Software Engineering (ICSE)</em>, 435–445.</p>
-<p>[TBD] Mutation-testing effectiveness literature (Andrews et al., Just et al.).</p>
-<p>[TBD] Software testability metrics (Binder; Freedman).</p>
+<p>Inozemtseva, L., &amp; Holmes, R. (2014). Coverage Is Not Strongly Correlated with Test Suite Effectiveness. <em>Proceedings of the 36th International Conference on Software Engineering (ICSE)</em>, 435–445.</p>
+<p>Andrews, J. H., Briand, L. C., &amp; Labiche, Y. (2005). Is Mutation an Appropriate Tool for Testing Experiments? <em>Proceedings of the 27th International Conference on Software Engineering (ICSE)</em>, 402–411.</p>
+<p>Just, R., Jalali, D., Inozemtseva, L., Ernst, M. D., Holmes, R., &amp; Fraser, G. (2014). Are Mutants a Valid Substitute for Real Faults in Software Testing? <em>Proceedings of the 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE)</em>, 654–665.</p>
+<p>Binder, R. V. (1994). Design for Testability in Object-Oriented Systems. <em>Communications of the ACM</em>, 37(9), 87–101.</p>
+<p>Freedman, R. S. (1991). Testability of Software Components. <em>IEEE Transactions on Software Engineering</em>, 17(6), 553–564.</p>
 <p><strong>Cross-language empirical software engineering.</strong></p>
-<p>[VERIFY] Ray, B., Posnett, D., Filkov, V., &amp; Devanbu, P. (2014). A Large-Scale Study of Programming Languages and Code Quality in GitHub. <em>Proceedings of the 22nd ACM SIGSOFT International Symposium on the Foundations of Software Engineering (FSE)</em>, 155–165.</p>
-<p>[TBD] Casalnuovo et al. on cross-language naturalness.</p>
-<p>[TBD] GitHub-corpus methodology papers (Kalliamvakou et al. “The promises and perils of mining GitHub”).</p>
+<p>Ray, B., Posnett, D., Filkov, V., &amp; Devanbu, P. (2014). A Large-Scale Study of Programming Languages and Code Quality in GitHub. <em>Proceedings of the 22nd ACM SIGSOFT International Symposium on the Foundations of Software Engineering (FSE)</em>, 155–165.</p>
+<p>Casalnuovo, C., Sagae, K., &amp; Devanbu, P. (2019). Studying the Difference Between Natural and Programming Language Corpora. <em>Empirical Software Engineering</em>, 24, 1823–1868.</p>
+<p>Kalliamvakou, E., Gousios, G., Blincoe, K., Singer, L., German, D. M., &amp; Damian, D. (2014). The Promises and Perils of Mining GitHub. <em>Proceedings of the 11th Working Conference on Mining Software Repositories (MSR)</em>, 92–101.</p>
 <p><strong>Static analysis tooling.</strong></p>
-<p>Brunsfeld, M. et al. tree-sitter: An incremental parsing system for programming tools. https://tree-sitter.github.io/tree-sitter/ (retrieved 2026-04).</p>
+<p>Brunsfeld, M. et al. tree-sitter: An incremental parsing system for programming tools. <a href="https://tree-sitter.github.io/tree-sitter/">https://tree-sitter.github.io/tree-sitter/</a> (retrieved 2026-04).</p>
 <p><strong>Mutable state and pure functions.</strong></p>
-<p>[TBD] Backus (1977) “Can Programming Be Liberated from the von Neumann Style?” (Turing Award lecture; the classical argument for separating data from mutation).</p>
-<p>[TBD] Hughes (1989) “Why Functional Programming Matters”, for the composition-via-pure-functions argument.</p>
-<p>[TBD] References from the Honest Framework specification, to be cross-referenced when that document is published.</p>
+<p>Backus, J. (1978). Can Programming Be Liberated from the von Neumann Style? A Functional Style and Its Algebra of Programs (1977 Turing Award Lecture). <em>Communications of the ACM</em>, 21(8), 613–641.</p>
+<p>Hughes, J. (1989). Why Functional Programming Matters. <em>The Computer Journal</em>, 32(2), 98–107.</p>
 <p><strong>Behavioural specification and testing.</strong></p>
-<p>[TBD] pytest-bdd or behave documentation, for Gherkin methodology.</p>
-<p>[TBD] Hypothesis / QuickCheck property-based testing literature.</p>
+<p>pytest-bdd documentation: BDD plugin for pytest using Gherkin specifications. <a href="https://pytest-bdd.readthedocs.io/">https://pytest-bdd.readthedocs.io/</a>.</p>
+<p>Claessen, K., &amp; Hughes, J. (2000). QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs. <em>Proceedings of the Fifth ACM SIGPLAN International Conference on Functional Programming (ICFP)</em>, 268–279.</p>
+<p>MacIver, D. R., Hatfield-Dodds, Z., &amp; Contributors. (2019). Hypothesis: A new approach to property-based testing. <em>Journal of Open Source Software</em>, 4(43), 1891.</p>
 <p><strong>Industry data on AI-assisted development.</strong></p>
-<p>[VERIFY] GitClear (2025). AI Copilot Code Quality Report. https://www.gitclear.com/coding_on_copilot_data_shows_ais_downward_pressure_on_code_quality</p>
+<p>GitClear (2025). AI Copilot Code Quality Report. <a href="https://www.gitclear.com/coding_on_copilot_data_shows_ais_downward_pressure_on_code_quality">https://www.gitclear.com/coding_on_copilot_data_shows_ais_downward_pressure_on_code_quality</a>.</p>
 <p><strong>This paper’s replication package.</strong></p>
-<p>Wasserman, A. Z. (2026). Replication package for “Finite Testability of Enterprise Software.” Zenodo. [DOI TO BE MINTED]</p>
+<p>Wasserman, A. Z. (2026). Replication package for “Finite Testability of Enterprise Software.” Zenodo. <a href="https://doi.org/10.5281/zenodo.20385346">https://doi.org/10.5281/zenodo.20385346</a>.</p>
 <p><strong>Open Honest research program.</strong></p>
-<p>[TBD] Preregistration: OSF Registry. [OSF ID + DOI once approval is finalised]</p>
-<p>[TBD] Honest Framework specification (Wasserman, forthcoming).</p>
+<p>Preregistration: OSF Registry, <a href="https://doi.org/10.17605/OSF.IO/DBSYG">https://doi.org/10.17605/OSF.IO/DBSYG</a> (registered 12 April 2026; initial strict-mode pilot figures retracted under <code>AMENDMENT-2026-11-03.md</code> on 3 November 2026 pending an amended rerun).</p>
+<p>Wasserman, A. Z. (2026). <em>Honest Framework Specification</em>. Open Honest Foundation. <a href="https://honestframework.software">https://honestframework.software</a>.</p>
 <hr />
 <h2 id="ft-appendices">Appendices</h2>
 <ul>

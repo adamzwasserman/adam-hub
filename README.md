@@ -1,13 +1,20 @@
 # adam-hub
 
-Personal entity page for Adam Zachary Wasserman. A single static HTML page that serves as the canonical hub linking all projects, books, research, and writing.
+Personal authority hub for Adam Zachary Wasserman at `https://adamzacharywasserman.com/`. Static HTML with no framework and no build step.
 
-Designed primarily for AI discoverability (llms.txt, JSON-LD schema markup, semantic HTML) and secondarily for human visitors.
+Designed for both human readers (grant program officers, reviewers, editors, collaborators) and AI/scholarly retrieval systems (`llms.txt`, JSON-LD schema markup, Highwire Press citation metadata, and semantic HTML).
+
+## Structure (`public/`)
+
+- `index.html`: Canonical entity home page
+- `research.html`: Research program, published papers, and preprints
+- `findings.html`: Shorter empirical notes with inline caveats
+- `dialect-drift.html`, `dialect-drift-report.html`: Dialect Drift term page and full report
+- `apophatic-engineering.html`: Apophatic Engineering term page
+- `papers/`: Self-hosted HTML + PDF mirrors of papers and preprints with Highwire Press metadata (`papers.css`)
+- `style.css`, `papers.css`: Hub and paper reading stylesheets
+- `llms.txt`, `robots.txt`, `sitemap.xml`, `_headers`: Static discovery and hosting configuration
 
 ## Deploy
 
-Static files. No build step. Serve from any static host (Render, Netlify, Cloudflare Pages).
-
-## Domain
-
-adamzacharywasserman.com (register via Namecheap)
+Static files under `public/`. No build step. Served from Render / Netlify / Cloudflare Pages at `adamzacharywasserman.com`.
