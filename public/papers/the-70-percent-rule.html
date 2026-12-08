@@ -11,7 +11,7 @@
 <!-- Highwire Press citation metadata -->
 <meta name="citation_title" content="The 70% Rule: When Axiomatic Prompting Helps, and When It Hurts">
 <meta name="citation_author" content="Wasserman, Adam Zachary">
-<meta name="citation_author_institution" content="Open Honest Foundation">
+<meta name="citation_author_institution" content="Independent Researcher">
 <meta name="citation_publication_date" content="2026/04/04">
 <meta name="citation_online_date" content="2026/04/04">
 <meta name="citation_doi" content="10.5281/zenodo.19423100">
@@ -76,9 +76,14 @@
 <h1>The 70% Rule</h1>
 <p><em>When Axiomatic Prompting Helps, and When It Hurts</em></p>
 
-<p>Adam Zachary Wasserman, Open Honest Foundation. Preprint, 4 April 2026.</p>
+<p>Adam Zachary Wasserman, Independent Researcher. Preprint, 4 April 2026.</p>
 
 <p><a href="/papers/the-70-percent-rule.pdf"><strong>Download the PDF</strong></a></p>
+
+<aside class="amendment-notice" role="note" aria-label="Erratum Notice">
+  <p class="amendment-notice__title">Erratum Notice (Reconciled 8-Model HTML Edition)</p>
+  <p>This HTML edition updates Tables 2, 5, 8, 9, 10, and Appendix C directly from the verified 8-model 20 December 2025 raw dataset (<code>full_raw_20251220_152326.csv</code>) and the V2 axiom definitions actually executed by <code>AxiomaticPrompt.create_prompt()</code>. Earlier preprint drafts mixed 19 December single-model summaries and V1 metadata counts into those secondary tables. The headline 70% threshold finding and primary 8-model accuracy tables (Tables 3, 4, 6, 7, and 11) are unchanged.</p>
+</aside>
 
 <h2>Abstract</h2>
 
@@ -90,7 +95,7 @@
 
 <h2>Full text</h2>
 
-<p>The complete paper follows. It is identical to the deposited PDF; the PDF is the version of record and carries the figures at full resolution.</p>
+<p>The complete paper follows. The downloadable PDF is the shorter v2 preprint deposited on Zenodo (carrying the figures at full resolution); this HTML edition carries the reconciled 8-model tables and V2 axiom counts noted in the erratum above.</p>
 
 <h2 id="ap-introduction">Introduction</h2>
 <p>Large language models (LLMs) demonstrate strong capabilities across diverse classification tasks. When deploying LLMs for domain-specific classification, practitioners face a choice: rely on the model’s learned representations via zero-shot prompting, or provide explicit classification rules (“axioms”) to guide the model’s decisions.</p>
@@ -291,12 +296,12 @@ THEN classify as [category]</code></pre>
 </tr>
 <tr>
 <td style="text-align: left;">Avg Zero-shot</td>
-<td style="text-align: center;">33%</td>
-<td style="text-align: center;">49%</td>
+<td style="text-align: center;">29%</td>
+<td style="text-align: center;">43%</td>
 <td style="text-align: center;">63%</td>
 <td style="text-align: center;">62%</td>
 <td style="text-align: center;">60%</td>
-<td style="text-align: center;">67%</td>
+<td style="text-align: center;">61%</td>
 </tr>
 </tbody>
 </table>
@@ -496,25 +501,25 @@ THEN classify as [category]</code></pre>
 <tbody>
 <tr>
 <td style="text-align: left;"><span class="math inline">&lt;</span> 50% (Low)</td>
-<td style="text-align: center;">16</td>
-<td style="text-align: center;">+14.2%</td>
-<td style="text-align: center;">100%</td>
+<td style="text-align: center;">21</td>
+<td style="text-align: center;">+10.6%</td>
+<td style="text-align: center;">95%</td>
 </tr>
 <tr>
 <td style="text-align: left;">50–70% (Medium)</td>
-<td style="text-align: center;">20</td>
-<td style="text-align: center;">+7.8%</td>
-<td style="text-align: center;">85%</td>
+<td style="text-align: center;">13</td>
+<td style="text-align: center;">+7.2%</td>
+<td style="text-align: center;">77%</td>
 </tr>
 <tr>
 <td style="text-align: left;"><span class="math inline">&gt;</span> 70% (High)</td>
-<td style="text-align: center;">12</td>
-<td style="text-align: center;">-10.3%</td>
-<td style="text-align: center;">25%</td>
+<td style="text-align: center;">14</td>
+<td style="text-align: center;">-9.7%</td>
+<td style="text-align: center;">21%</td>
 </tr>
 </tbody>
 </table>
-<p>When the zero-shot baseline is below 50%, axioms help in every case. When the baseline exceeds 70%, axioms hurt in 75% of cases. The 70% threshold provides a practical decision rule for practitioners.</p>
+<p>When the zero-shot baseline is below 50%, axioms help in 95% of cases (20 of 21 model-task pairs). When the baseline exceeds 70%, axioms hurt in 79% of cases (11 of 14 pairs, helping in only 21%). The 70% threshold provides a practical decision rule for practitioners.</p>
 <p>Figure <a href="#ap-fig:threshold" data-reference-type="ref" data-reference="fig:threshold">1</a> visualizes this relationship across all 48 model-task combinations.</p>
 <figure id="ap-fig:threshold">
 <img src="/papers/figures/the-70-percent-rule/threshold_scatter.png" style="max-width:100%;height:auto" alt="Scatter plot of zero-shot baseline accuracy against axiomatic effect for all 48 model-task combinations. Green points indicate axioms helped, red points indicate they hurt. A dashed line marks the 70 percent threshold.">
@@ -658,26 +663,26 @@ THEN classify as [category]</code></pre>
 <tbody>
 <tr>
 <td style="text-align: left;">Avg conditions/axiom</td>
-<td style="text-align: center;">+0.93</td>
-<td style="text-align: center;">0.008<span class="math inline"><sup>**</sup></span></td>
+<td style="text-align: center;">+0.92</td>
+<td style="text-align: center;">0.009<span class="math inline"><sup>**</sup></span></td>
 <td style="text-align: center;">More detailed axioms help</td>
 </tr>
 <tr>
 <td style="text-align: left;">Zero-shot accuracy</td>
-<td style="text-align: center;">-0.73</td>
-<td style="text-align: center;">0.103</td>
+<td style="text-align: center;">-0.59</td>
+<td style="text-align: center;">0.219</td>
 <td style="text-align: center;">Low baseline <span class="math inline">→</span> axioms help</td>
 </tr>
 <tr>
 <td style="text-align: left;">Axiom coverage</td>
-<td style="text-align: center;">+0.60</td>
-<td style="text-align: center;">0.213</td>
+<td style="text-align: center;">+0.63</td>
+<td style="text-align: center;">0.177</td>
 <td style="text-align: center;">Full coverage helps</td>
 </tr>
 <tr>
 <td style="text-align: left;">Conceptual axioms %</td>
-<td style="text-align: center;">-0.45</td>
-<td style="text-align: center;">0.369</td>
+<td style="text-align: center;">-0.53</td>
+<td style="text-align: center;">0.282</td>
 <td style="text-align: center;">Conceptual axioms hurt</td>
 </tr>
 </tbody>
@@ -700,25 +705,26 @@ THEN classify as [category]</code></pre>
 <td style="text-align: left;">Keyword-rich</td>
 <td style="text-align: center;">4</td>
 <td style="text-align: center;">100%</td>
-<td style="text-align: center;">+12.4%</td>
-<td style="text-align: center;">75%</td>
+<td style="text-align: center;">+11.0%</td>
+<td style="text-align: center;">100%</td>
 </tr>
 <tr>
 <td style="text-align: left;">Conceptual</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">100%</td>
-<td style="text-align: center;">-16.7%</td>
+<td style="text-align: center;">-10.1%</td>
 <td style="text-align: center;">0%</td>
 </tr>
 <tr>
 <td style="text-align: left;">Keyword-sparse</td>
 <td style="text-align: center;">1</td>
 <td style="text-align: center;">33%</td>
-<td style="text-align: center;">-20.3%</td>
+<td style="text-align: center;">-11.5%</td>
 <td style="text-align: center;">0%</td>
 </tr>
 </tbody>
 </table>
+<p><span>Task-level Helps Rate (tasks with positive 8-model mean <span class="math inline"><em>Δ</em></span>): Keyword-rich 4/4 tasks (30/32 = 94% of model-task pairs), Conceptual 0/1 tasks (1/8 = 12.5% of pairs), Keyword-sparse 0/1 tasks (2/8 = 25% of pairs).</span></p>
 <p>Keyword-rich axioms (using “keyword <span class="math inline">→</span> label” patterns) show positive effects, while conceptual axioms and low-coverage axiom sets show negative effects.</p>
 <h3 id="ap-axiom-token-analysis">Axiom Token Analysis</h3>
 <p>Table <a href="#ap-tab:token-counts" data-reference-type="ref" data-reference="tab:token-counts">10</a> presents axiom characteristics and their relationship to effectiveness.</p>
@@ -737,23 +743,23 @@ THEN classify as [category]</code></pre>
 <tbody>
 <tr>
 <td style="text-align: left;">GoEmotions</td>
-<td style="text-align: center;">1,244</td>
-<td style="text-align: center;">42</td>
-<td style="text-align: center;">conceptual</td>
+<td style="text-align: center;">704</td>
+<td style="text-align: center;">29</td>
+<td style="text-align: center;">keyword-rich</td>
 <td style="text-align: center;">+12.1%</td>
 <td style="text-align: center;">+16.0%</td>
 </tr>
 <tr>
 <td style="text-align: left;">LEDGAR</td>
-<td style="text-align: center;">2,921</td>
-<td style="text-align: center;">106</td>
+<td style="text-align: center;">2,919</td>
+<td style="text-align: center;">103</td>
 <td style="text-align: center;">keyword-rich</td>
 <td style="text-align: center;">+16.2%</td>
 <td style="text-align: center;">+23.0%</td>
 </tr>
 <tr>
 <td style="text-align: left;">CADEC</td>
-<td style="text-align: center;">597</td>
+<td style="text-align: center;">633</td>
 <td style="text-align: center;">22</td>
 <td style="text-align: center;">keyword-rich</td>
 <td style="text-align: center;">+10.0%</td>
@@ -761,32 +767,32 @@ THEN classify as [category]</code></pre>
 </tr>
 <tr>
 <td style="text-align: left;">OPP-115</td>
-<td style="text-align: center;">366</td>
+<td style="text-align: center;">365</td>
 <td style="text-align: center;">20</td>
-<td style="text-align: center;">keyword-rich</td>
+<td style="text-align: center;">conceptual</td>
 <td style="text-align: center;">-10.1%</td>
 <td style="text-align: center;">+2.0%</td>
 </tr>
 <tr>
 <td style="text-align: left;">SPDX</td>
-<td style="text-align: center;">2,269</td>
-<td style="text-align: center;">65</td>
-<td style="text-align: center;">keyword-rich</td>
+<td style="text-align: center;">477</td>
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">keyword-sparse (33% cov)</td>
 <td style="text-align: center;">-11.5%</td>
 <td style="text-align: center;">+4.0%</td>
 </tr>
 <tr>
 <td style="text-align: left;">CWE</td>
-<td style="text-align: center;">1,889</td>
-<td style="text-align: center;">59</td>
+<td style="text-align: center;">626</td>
+<td style="text-align: center;">27</td>
 <td style="text-align: center;">keyword-rich</td>
-<td style="text-align: center;">+5.7%</td>
+<td style="text-align: center;">+5.8%</td>
 <td style="text-align: center;">+35.7%</td>
 </tr>
 </tbody>
 </table>
-<p><span>Best <span class="math inline"><em>Δ</em></span> = largest improvement among 8 models.</span></p>
-<p>Token count does <em>not</em> predict effectiveness: LEDGAR (2,921 tokens) shows strong positive effects (+16.2%), while SPDX (2,269 tokens) shows negative effects (-11.5%). The key factor is not verbosity but whether the model already encodes the classification patterns—a function of the task’s prevalence in training data.</p>
+<p><span>Token counts are exact <code>cl100k_base</code> (<code>tiktoken</code>) counts of the stripped V2 axiom blocks injected by <code>AxiomaticPrompt.create_prompt()</code>. Best <span class="math inline"><em>Δ</em></span> = largest improvement among 8 models.</span></p>
+<p>Token count does <em>not</em> predict effectiveness: compact axiom sets produce both strong gains (CADEC at 633 tokens, +10.0%; GoEmotions at 704 tokens, +12.1%) and sharp losses (OPP-115 at 365 tokens, -10.1%; SPDX at 477 tokens, -11.5%), while the longest set (LEDGAR at 2,919 tokens, +16.2%) matches the effectiveness of much shorter keyword-rich sets such as CADEC. SPDX used only 20 concise rules covering 33% of license categories rather than a verbose prompt. The key factor is not prompt length, but whether the model already encodes the classification patterns and whether the rules provide full, keyword-rich coverage.</p>
 <h3 id="ap-sec:extraction">Extraction Error Analysis</h3>
 <p>A critical factor in our results is extraction error rate—the percentage of responses where the model’s output could not be parsed into a valid category label.</p>
 <table id="ap-tab:extraction-errors">
@@ -890,9 +896,9 @@ THEN classify as [category]</code></pre>
 <p><strong>Key insight</strong>: High extraction error rates explain several apparent anomalies. For example, Gemini 2.5 Flash’s +35.7% improvement on CWE is partly due to axioms reducing extraction errors from 45–54% (zero-shot) to 0–1% (axiomatic). Conversely, the same model’s -31.7% on OPP-115 reflects extraction errors <em>increasing</em> from 5–6% to 51–53% when axioms are added.</p>
 <h3 id="ap-outlier-case-studies">Outlier Case Studies</h3>
 <p>We analyze the three most extreme effects to understand the mechanisms:</p>
-<p><strong>GPT-4o on SPDX (<span class="math inline"><em>Δ</em></span> = -40.0%)</strong>: This model achieves 80% zero-shot accuracy on license classification, suggesting strong learned representations for this domain. The SPDX axioms (2,269 tokens) may introduce conflicting signals. Notably, results varied wildly across runs (32%, 82%, 5%), suggesting the model is uncertain how to weight axioms versus its internal patterns.</p>
+<p><strong>GPT-4o on SPDX (<span class="math inline"><em>Δ</em></span> = -40.0%)</strong>: This model achieves 80% zero-shot accuracy on license classification, suggesting strong learned representations for this domain. The SPDX axioms (20 concise rules, 477 tokens, covering only 33% of license categories) appear to introduce conflicting or incomplete signals. Notably, results varied wildly across runs (32%, 82%, 5%), suggesting the model is uncertain how to weight partial rules against its internal patterns.</p>
 <p><strong>Gemini 2.5 Flash on CWE (<span class="math inline"><em>Δ</em></span> = +35.7%)</strong>: Zero-shot accuracy is only 50%, but axiomatic jumps to 85%. Critically, zero-shot has 45–54% extraction errors while axiomatic has only 0–1%. The axioms help the model both classify correctly <em>and</em> format outputs properly.</p>
-<p><strong>Gemini 2.5 Flash on OPP-115 (<span class="math inline"><em>Δ</em></span> = -31.7%)</strong>: Despite 74% zero-shot accuracy, axioms drop performance to 42%. Extraction errors increase from 5% to 52%. The OPP-115 axioms appear to confuse this model’s output formatting, even though the axioms are relatively short (366 tokens).</p>
+<p><strong>Gemini 2.5 Flash on OPP-115 (<span class="math inline"><em>Δ</em></span> = -31.7%)</strong>: Despite 74% zero-shot accuracy, axioms drop performance to 42%. Extraction errors increase from 5% to 52%. The OPP-115 axioms appear to confuse this model's output formatting, even though the axioms are relatively short (365 tokens).</p>
 <h2 id="ap-discussion">Discussion</h2>
 <h3 id="ap-why-the-threshold-effect">Why the Threshold Effect?</h3>
 <p>When the model already performs well on a task (<span class="math inline">&gt;</span>70% zero-shot), its learned representations already capture the statistical patterns needed for accurate classification. Adding explicit axioms introduces noise: the model must reconcile its internal representations with external rules that may be incomplete or differently formulated.</p>
@@ -975,7 +981,7 @@ THEN classify as [category]</code></pre>
 </tr>
 </tbody>
 </table>
-<p>Axiomatic prompting requires significantly more input tokens due to the axiom definitions. For LEDGAR (the largest axiom set), this is <span class="math inline">∼</span>15<span class="math inline">×</span> the zero-shot prompt size. However, token count does not correlate with effectiveness—CADEC uses only 597 axiom tokens but achieves similar improvements to LEDGAR (2,921 tokens).</p>
+<p>Axiomatic prompting requires significantly more input tokens due to the axiom definitions. For LEDGAR (the largest axiom set), this is <span class="math inline">∼</span>15<span class="math inline">×</span> the zero-shot prompt size. However, token count does not correlate with effectiveness: CADEC uses only 633 axiom tokens yet achieves strong improvements (+10.0%) alongside LEDGAR (2,919 tokens, +16.2%).</p>
 <h2 id="ap-api-cost-estimates">API Cost Estimates</h2>
 <p>The full cross-platform experiment required 864 API calls (3 runs <span class="math inline">×</span> 6 tasks <span class="math inline">×</span> 6 strategies <span class="math inline">×</span> 8 models). Approximate costs by provider:</p>
 <table id="ap-tab:costs">
@@ -1017,7 +1023,7 @@ THEN classify as [category]</code></pre>
 </table>
 <h2 id="ap-axiom-examples">Axiom Examples</h2>
 <p>This appendix provides representative axiom examples illustrating the two main styles used in our experiments.</p>
-<h3 id="ap-ledgar-keyword-rich-style-2921-tokens-106-axioms">LEDGAR: Keyword-Rich Style (2,921 tokens, 106 axioms)</h3>
+<h3 id="ap-ledgar-keyword-rich-style-2919-tokens-103-axioms">LEDGAR: Keyword-Rich Style (2,919 tokens, 103 axioms)</h3>
 <p>LEDGAR axioms use explicit keyword patterns that map directly to category labels. This style achieved +16.2% average improvement.</p>
 <pre><code>AXIOM Governing_Laws:
 IF text contains &quot;governed by&quot; OR &quot;construed in accordance&quot;
@@ -1034,7 +1040,7 @@ AXIOM Terminations:
 IF text contains &quot;may be terminated&quot; OR &quot;termination of&quot;
 AND text specifies conditions for termination
 THEN classify as &quot;Terminations&quot;</code></pre>
-<h3 id="ap-opp-115-conceptual-style-366-tokens-20-axioms">OPP-115: Conceptual Style (366 tokens, 20 axioms)</h3>
+<h3 id="ap-opp-115-conceptual-style-365-tokens-20-axioms">OPP-115: Conceptual Style (365 tokens, 20 axioms)</h3>
 <p>OPP-115 axioms describe semantic concepts rather than keyword patterns. This style achieved -10.1% average effect, illustrating that conceptual axioms can hurt when the model already encodes the classification patterns.</p>
 <pre><code>AXIOM First_Party_Collection:
 IF text describes what information the company collects

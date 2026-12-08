@@ -11,7 +11,7 @@
 <!-- Highwire Press citation metadata -->
 <meta name="citation_title" content="English Considered Harmful: How Morphological Poverty Pollutes Language Model Training">
 <meta name="citation_author" content="Wasserman, Adam Zachary">
-<meta name="citation_author_institution" content="Open Honest Foundation">
+<meta name="citation_author_institution" content="Independent Researcher">
 <meta name="citation_publication_date" content="2026/04/06">
 <meta name="citation_online_date" content="2026/04/06">
 <meta name="citation_doi" content="10.5281/zenodo.19443358">
@@ -76,13 +76,19 @@
 <h1>English Considered Harmful</h1>
 <p><em>How Morphological Poverty Pollutes Language Model Training</em></p>
 
-<p>Adam Zachary Wasserman, Open Honest Foundation. Preprint, 6 April 2026.</p>
+<p>Adam Zachary Wasserman, Independent Researcher. Preprint, 6 April 2026.</p>
 
 <p><a href="/papers/english-considered-harmful.pdf"><strong>Download the PDF</strong></a></p>
 
+<aside class="amendment-notice" role="note" aria-label="Erratum Notice">
+  <p class="amendment-notice__title">Erratum Notice (HTML Edition)</p>
+  <p>This HTML edition corrects a batch-size calculation error from an early 1 January 2026 analysis script that misapplied local MLX batch-size constants (2 and 1) to the Vast.ai PyTorch runs in Section 3.1, the Figure 7 caption, Section 5.6, and Section 6.3. That error remains in the April 2026 deposited PDF (<a href="https://doi.org/10.5281/zenodo.19443358">10.5281/zenodo.19443358</a>).</p>
+  <p>The corrections below bring the HTML text into alignment with the raw training logs and the embedded Figure 7: the 125M runs used <code>batch=32</code> (with an early ramp 9 -&gt; 24 -&gt; 32 in steps 1-2,431, yielding 169.4M exact / ~197M nominal tokens at step 12,000), while the 350M runs used <code>batch=8</code> (~819M tokens at 200,000 steps) and are inconclusive for cross-scale comparison.</p>
+</aside>
+
 <h2>Full text</h2>
 
-<p>The complete paper follows. It is identical to the deposited PDF; the PDF is the version of record and carries the figures at full resolution.</p>
+<p>The complete paper follows. Compared with the April 2026 deposited PDF (<a href="https://doi.org/10.5281/zenodo.19443358">10.5281/zenodo.19443358</a>), this HTML edition incorporates the erratum corrections noted above in Section 3.1, the Figure 7 caption, Section 5.6, and Section 6.3 to align the text with the raw training logs and embedded Figure 7; the deposited PDF remains available as the original archival version and carries the figures at full resolution.</p>
 
 <p><strong>Adam Zachary Wasserman</strong></p>
 <hr />
@@ -127,7 +133,7 @@
 <p><img src="/papers/figures/english-considered-harmful/interleaved_experiment.png" alt="Figure 4: Interleaved EN/FR Experiment" /> <em>Figure 4: The interleaved EN/FR experiment showing English “pollution” of French grammar. Mixing English with French degrades French grammar from 100% to 50-70%.</em></p>
 <p><img src="/papers/figures/english-considered-harmful/dual_axis.png" alt="Figure 5: Dual-Axis Trajectories" /> <em>Figure 5: PPX (left axis) and Accuracy (right axis) overlaid for each experiment, showing how these dimensions evolve independently.</em></p>
 <p><img src="/papers/figures/english-considered-harmful/english_penalty_summary.png" alt="Figure 6: English Penalty Summary" /> <em>Figure 6: Summary of the English penalty on both orthogonal dimensions.</em></p>
-<p><img src="/papers/figures/english-considered-harmful/multifactor_analysis.png" alt="Figure 7: Multi-Factor Analysis" /> <em>Figure 7: Multi-factor analysis (Language × Scale). Scale is a conditional factor: for structurally rich languages (French, Rust), 350M requires 14.9x MORE tokens than 125M to emerge. For structurally poor languages (English), scale may be the only path to capability.</em></p>
+<p><img src="/papers/figures/english-considered-harmful/multifactor_analysis.png" alt="Figure 7: Multi-Factor Analysis" /> <em>Figure 7: Multi-factor analysis (Language × Scale). French 125M emerged at ~197M nominal tokens (100% accuracy, PPL 27), whereas English 125M never emerged through 4.3B tokens (40% accuracy, PPL 777). At 350M scale, both runs used batch=8 (819M tokens total vs 3.3B-4.3B at 125M), leaving scale comparison confounded: French 350M reached 70% (PPL 69, never emerged) and English 350M remained at 40% (PPL 84, never emerged), a 30% accuracy gap at similar perplexity.</em></p>
 <hr />
 <h2 id="ech-experiment-1-french-vs.-english">3. Experiment 1: French vs. English</h2>
 <h3 id="ech-design">3.1 Design</h3>
@@ -139,7 +145,7 @@
 <p>All variables held constant:</p>
 <ul>
 <li>Architecture: GPT-2 style (12 layers, 768 hidden, 12 heads)</li>
-<li>Hyperparameters: lr=6e-4, batch=2, seq=512</li>
+<li>Hyperparameters: lr=6e-4, batch=32, seq=512 (early ramp 9 -&gt; 24 -&gt; 32 in steps 1-2,431, yielding 169.4M exact / ~197M nominal tokens at step 12,000)</li>
 <li>Random seed: 42</li>
 <li>Tokenizer: Joint 50K BPE trained on combined corpus</li>
 </ul>
@@ -473,14 +479,14 @@
 </thead>
 <tbody>
 <tr>
-<td>French 350M (step 200K)</td>
+<td>French 350M (819M tokens, 10-probe)</td>
 <td>69.0</td>
-<td>100%</td>
+<td>70%</td>
 </tr>
 <tr>
-<td>English 350M (step 200K)</td>
+<td>English 350M (819M tokens, 10-probe)</td>
 <td>84.1</td>
-<td>60%</td>
+<td>40%</td>
 </tr>
 <tr>
 <td>Rust-only 125M</td>
@@ -494,7 +500,7 @@
 </tr>
 </tbody>
 </table>
-<p>The 350M results are particularly striking: at step 200,000, the PPX gap has <strong>nearly converged</strong> (~1.2x ratio), yet the grammar gap <strong>persists</strong> (English fluctuates 40-80% while French maintains stable 100%). This confirms that perplexity and accuracy are orthogonal dimensions—you can minimize one indefinitely without affecting the other.</p>
+<p>At 350M scale (819M tokens; confounded by batch=8 vs batch=32 at 125M, and subject to a Phase 2 training/probe protocol and checkpoint-key change at step 72,000), the PPX gap has <strong>nearly converged</strong> (69.0 vs 84.1, ~1.2x ratio), yet a <strong>30% accuracy gap persists</strong> on the 10-probe evaluation (French 70% vs English 40%). Together with the Rust 125M comparison (identical 86.7% probe accuracy with an 11x perplexity difference), this confirms that perplexity and accuracy are orthogonal dimensions: you can minimize one without acquiring the other.</p>
 <p><strong>Primary determinant of perplexity: Distributional coherence</strong></p>
 <p>Perplexity measures how concentrated the model’s predictions are. French’s redundant agreement constrains the prediction space: seeing “les grandes” implies the next word is likely feminine plural, dramatically narrowing uncertainty. English’s implicit structure creates wider distributional spread. Mixing languages scatters probability mass across incompatible patterns.</p>
 <p><strong>Primary determinant of accuracy: Morphological explicitness</strong></p>
@@ -523,42 +529,46 @@
 </ul>
 <h3 id="ech-implications-for-code-models">6.2 Implications for Code Models</h3>
 <p>Training code models on code+English (comments, documentation, natural language) may impair learning of programming language structure. Pure-code training might achieve better structural competence with less compute.</p>
-<h3 id="ech-scale-effects-a-conditional-factor">6.3 Scale Effects: A Conditional Factor</h3>
-<p>We extended training to 350M parameters to test whether scale ameliorates or exacerbates the language effect. The results confirm that <strong>scale is a conditional factor</strong>:</p>
+<h3 id="ech-scale-effects-a-conditional-factor">6.3 Scale Effects: 125M Results and Inconclusive 350M Comparison</h3>
+<p>We extended training to 350M parameters to test whether scale ameliorates or exacerbates the language effect. Cross-scale comparison is currently <strong>inconclusive</strong> due to a batch-size confound between the 125M and 350M runs, consistent with Section 3.2 and Figure 7:</p>
 <table>
 <thead>
 <tr>
 <th>Condition</th>
 <th>Emergence Step</th>
-<th>Emergence Tokens</th>
+<th>Tokens</th>
+<th>Outcome</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>French 125M</td>
-<td>~4,000</td>
-<td>~4.1M</td>
-</tr>
-<tr>
-<td>French 350M</td>
-<td>~119,000</td>
-<td>~60.9M</td>
+<td>12,000</td>
+<td>~197M nominal (169.4M exact)</td>
+<td>100% sustained through step 201k (batch=32, seq=512)</td>
 </tr>
 <tr>
 <td>English 125M</td>
 <td>Not achieved</td>
-<td>&gt;14.3M</td>
+<td>&gt;4.3B (400,000 steps)</td>
+<td>40-50% accuracy (chance)</td>
+</tr>
+<tr>
+<td>French 350M</td>
+<td>Inconclusive</td>
+<td>~819M (200,000 steps)</td>
+<td>70% on 10-probe set through 72k; 60-100% on 5-probe set in Phase 2 (batch=8)</td>
 </tr>
 <tr>
 <td>English 350M</td>
-<td>Not achieved</td>
-<td>&gt;102.4M</td>
+<td>Inconclusive</td>
+<td>~819M (200,000 steps)</td>
+<td>40% on 10-probe set; near chance throughout (batch=8)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>For morphologically rich languages (French):</strong> Larger models require <strong>14.9x MORE tokens</strong> to achieve grammatical emergence. The additional parameters create capacity that must be filled before structure emerges.</p>
-<p><strong>For morphologically poor languages (English):</strong> Neither scale achieved grammar. Scale may be necessary (brute force through sparse signal), but even 350M after 102M tokens showed only ~60% grammar accuracy.</p>
-<p><strong>Critical insight:</strong> The field’s focus on scale as the path to capability may be an artifact of English-dominated training. When the training language is structurally explicit, smaller models are more token-efficient.</p>
+<p><strong>125M results:</strong> Under matched hyperparameters (batch=32, seq=512), French 125M achieved grammatical emergence at step 12,000 (~197M nominal / 169.4M exact tokens, accounting for the early batch-size ramp) and sustained 100% accuracy through step 201k. English 125M never achieved grammatical competence through 400,000 steps (&gt;4.3B tokens), remaining at 40-50% accuracy.</p>
+<p><strong>350M results (inconclusive):</strong> Both 350M runs trained at batch=8 rather than batch=32, seeing only ~819M tokens across 200,000 steps (a 4x smaller token budget than 125M's 3.3B tokens), and underwent a Phase 2 training and probe protocol change at step 72,000. French 350M reached 70% on the 10-probe set through step 72k and fluctuated between 60% and 100% on a 5-probe set in Phase 2; English 350M remained near chance (40% on the 10-probe set). Because French 350M did not reach emergence on the 10-probe set despite receiving 4x the tokens French 125M needed, the results suggest scale may not accelerate grammatical acquisition for morphologically rich languages, but matched-budget batch=32 350M runs are required for a fair cross-scale comparison.</p>
 <hr />
 <h2 id="ech-discussion">7. Discussion</h2>
 <h3 id="ech-why-english-dominates">7.1 Why English Dominates</h3>
@@ -572,7 +582,7 @@
 </ol>
 <h3 id="ech-limitations">7.3 Limitations</h3>
 <ul>
-<li>Experiments conducted at 125M and 350M scale; larger models may show different dynamics (though 350M confirms the pattern holds)</li>
+<li>Experiments conducted at 125M and 350M scale; larger models may show different dynamics (and 350M cross-scale comparisons are confounded by batch=8 vs batch=32 token budgets)</li>
 <li>Limited probe sets; broader evaluation needed</li>
 <li>Rust is one programming language; other languages may differ</li>
 <li>Only two natural languages tested (French, English); other morphologically rich languages (Russian, Arabic, Finnish) may show different patterns</li>

@@ -11,7 +11,7 @@
 <!-- Highwire Press citation metadata -->
 <meta name="citation_title" content="The Scaling Hypothesis Is Language-Contingent: Evidence from Cross-Linguistic Training Dynamics">
 <meta name="citation_author" content="Wasserman, Adam Zachary">
-<meta name="citation_author_institution" content="Open Honest Foundation">
+<meta name="citation_author_institution" content="Independent Researcher">
 <meta name="citation_publication_date" content="2026/04/04">
 <meta name="citation_online_date" content="2026/04/04">
 <meta name="citation_doi" content="10.5281/zenodo.19423150">
@@ -76,7 +76,7 @@
 <h1>The Scaling Hypothesis Is Language-Contingent</h1>
 <p><em>Evidence from Cross-Linguistic Training Dynamics</em></p>
 
-<p>Adam Zachary Wasserman, Open Honest Foundation. Preprint, 4 April 2026.</p>
+<p>Adam Zachary Wasserman, Independent Researcher. Preprint, 4 April 2026.</p>
 
 <p><a href="/papers/the-scaling-hypothesis-is-language-contingent.pdf"><strong>Download the PDF</strong></a></p>
 
@@ -89,7 +89,7 @@
 <hr />
 <h2 id="sh-abstract">Abstract</h2>
 <p>The scaling hypothesis holds that large language model performance improves predictably with increased compute, data, and parameters, following power-law relationships assumed to be universal (Kaplan et al., 2020; Hoffmann et al., 2022). We test this assumption via a pre-registered controlled ablation (Pre-registration: OSF 10.17605/OSF.IO/SJ48B; Project: OSF 10.17605/OSF.IO/2PG8S), training identical 125M-parameter transformers on matched English and French corpora from C4, holding all hyperparameters constant. Confirming our pre-registered prediction, we observe dramatically divergent learning trajectories: French achieves grammatical competence (100% on agreement probes) at 197M tokens and maintains it through experiment completion at 181K steps (~3B tokens), while English remains at chance level (40%) throughout, a &gt;15x difference in emergence threshold. Perplexity trajectories show French approaching near-final values (PPL ~27) while English remains elevated (PPL ~1340), a 50x ratio at matched training steps. Cross-study comparison with Pythia 125M (Biderman et al., 2023), which required ~300B tokens to reach comparable perplexity, serves two functions: it validates that our English model performs as expected (consistent with established scaling behavior), and it suggests French may be 50-100x more training-efficient than English. These results support our hypothesis that morphologically rich languages provide redundant grammatical signals that accelerate structural learning. Critically, we show that perplexity and grammatical accuracy are orthogonal dimensions governed by different determinants: distributional coherence and morphological explicitness, respectively. This explains why English models can improve perplexity indefinitely while never acquiring grammar—standard evaluation metrics miss structural learning deficits entirely. The scaling hypothesis is language-contingent, not universal.</p>
-<p><strong>Note:</strong> Pre-registered 350M experiments are now complete. French 350M achieved grammatical emergence at ~60.9M tokens (step 119K); English 350M remained at ~60% accuracy after 102.4M tokens. Scale effects are language-contingent: 350M requires 14.9x MORE tokens than 125M for French emergence. Training logs: <a href="https://github.com/adamzwasserman/fractal-language">github.com/adamzwasserman/fractal-language</a></p>
+<p><strong>Note:</strong> Pre-registered 350M experiments are complete but inconclusive due to batch size constraints (batch=8 vs batch=32 for 125M). French 350M reached only 70% accuracy after 819M tokens (4x the tokens French 125M needed to emerge), suggesting scale may be counterproductive for morphologically rich languages. English 350M remained at 40% accuracy. We are re-running 350M experiments to 3.3B tokens to match the 125M token budget and will publish updated results. Training logs: <a href="https://github.com/adamzwasserman/fractal-language">github.com/adamzwasserman/fractal-language</a></p>
 <p><strong>Keywords:</strong> scaling laws, language models, morphology, cross-linguistic, emergence, training dynamics</p>
 <hr />
 <h2 id="sh-introduction">1. Introduction</h2>
@@ -129,7 +129,7 @@
 <li><strong>Architecture:</strong> GPT-2 style transformer (LayerNorm, GELU, learned positions)</li>
 <li><strong>Parameters:</strong> 125M (12 layers, d_model=768, 12 heads, d_ff=3072)</li>
 <li><strong>Sequence length:</strong> 512 tokens</li>
-<li><strong>Batch size:</strong> 32 per language</li>
+<li><strong>Batch size:</strong> 32 per language (the 125M Vast.ai run ramped batch=9 in steps 1-2,244 and batch=24 in steps 2,245-2,431 before settling at batch=32, so exact cumulative tokens at step 12,000 are 169.4M vs 197M nominal at batch=32)</li>
 </ul>
 <h3 id="sh-training-data">3.3 Training Data</h3>
 <ul>
@@ -163,9 +163,9 @@
 <p><img src="/papers/figures/scaling-hypothesis/accuracy_trajectories.png" alt="Figure 2: Accuracy Trajectories" /> <em>Figure 2: Grammar/probe accuracy trajectories. French achieves 100% and maintains it; English remains at chance (40%). Rust-only outperforms Rust+English on structural probes.</em></p>
 <p><img src="/papers/figures/scaling-hypothesis/orthogonality.png" alt="Figure 3: Orthogonality of PPX and Accuracy" /> <em>Figure 3: PPX vs Accuracy scatter plots demonstrating orthogonality. Models can have identical accuracy with dramatically different perplexity, showing these metrics capture different aspects of learning.</em></p>
 <p><img src="/papers/figures/scaling-hypothesis/interleaved_experiment.png" alt="Figure 4: Interleaved EN/FR Experiment" /> <em>Figure 4: Results from the interleaved EN/FR experiment showing English “pollution” of French grammar. French grammar degrades from 100% to 50-70% when mixed with English.</em></p>
-<p><img src="/papers/figures/scaling-hypothesis/emergence_timing.png" alt="Figure 5: Emergence Timing" /> <em>Figure 5: Steps to grammatical emergence by experiment. French emerges rapidly; English never emerges regardless of training duration.</em></p>
+<p><img src="/papers/figures/scaling-hypothesis/emergence_timing.png" alt="Figure 5: Emergence Timing" /> <em>Figure 5: Tokens to grammatical emergence (&gt;=90% accuracy). French 125M emerges at 197M tokens; English 125M never emerges through 4.3B tokens. 350M experiments trained on only 819M tokens total due to batch size constraints; results are inconclusive pending extended training.</em></p>
 <p><img src="/papers/figures/scaling-hypothesis/english_penalty_summary.png" alt="Figure 6: English Penalty Summary" /> <em>Figure 6: Summary of the English penalty on both dimensions: PPX (prediction confidence) and accuracy (structural discrimination).</em></p>
-<p><img src="/papers/figures/scaling-hypothesis/multifactor_analysis.png" alt="Figure 7: Multi-Factor Analysis" /> <em>Figure 7: Multi-factor analysis (Language × Scale). Scale is a conditional factor: for structurally rich languages (French, Rust), 350M requires 14.9x MORE tokens than 125M to emerge. For structurally poor languages (English), scale may be the only path to capability.</em></p>
+<p><img src="/papers/figures/scaling-hypothesis/multifactor_analysis.png" alt="Figure 7: Multi-Factor Analysis" /> <em>Figure 7: Multi-factor analysis (Language × Scale). Note: 350M experiments used batch=8 vs batch=32 for 125M, resulting in only 819M tokens vs 3.3B tokens (scale confounded). The apparent scale disadvantage may reflect insufficient training rather than a true scale effect. Extended 350M training to 3.3B tokens is in progress.</em></p>
 <h3 id="sh-perplexity-trajectories">4.1 Perplexity Trajectories</h3>
 <table>
 <thead>
@@ -270,7 +270,7 @@
 </tr>
 </tbody>
 </table>
-<p>French achieves grammatical saturation at step 12k (~197M tokens) and maintains 100% accuracy with zero fluctuation across all subsequent checkpoints. This stability indicates robust internalization of grammatical structure, not statistical noise. English fluctuates around chance level (40-50%) throughout training, never achieving stable grammatical competence.</p>
+<p>French achieves grammatical saturation at step 12k (~197M nominal tokens at batch=32; 169.4M exact accounting for the early batch-size ramp) and maintains 100% accuracy with zero fluctuation across all subsequent checkpoints. This stability indicates robust internalization of grammatical structure, not statistical noise. English fluctuates around chance level (40-50%) throughout training, never achieving stable grammatical competence.</p>
 <h3 id="sh-experiment-2-extended-english-training-400k-steps">4.3 Experiment 2: Extended English Training (400K Steps)</h3>
 <p>To test whether English eventually catches up with more data, we extended English training to 400K steps (~4.3B tokens).</p>
 <table>
@@ -347,7 +347,7 @@
 <li><p><strong>Capabilities are language-specific, not technology-generated:</strong> If the transformer were “creating” grammatical competence, mixing languages shouldn’t destroy it. The fact that interference occurs proves the competence comes from the language structure itself—and when that structure is diluted, the competence disappears.</p></li>
 </ol>
 <p><strong>Interpretation:</strong> The falsification of our transfer hypothesis provides even stronger evidence for the language-only view. Grammatical competence is not an abstract capability the technology extracts and stores; it is a direct reflection of morphological patterns in the training data. Mix the patterns, destroy the competence. The telescope metaphor holds: you cannot photograph two galaxies simultaneously without blurring both.</p>
-<p><strong>Novel observation:</strong> In our completed 350M experiments, English grammar accuracy fluctuated between 40-80% (averaging ~60%) through 200,000 training steps, never achieving stable grammatical competence. French 350M achieved stable 100% accuracy starting at step 119,000. This pattern—English grammar stuck near chance level regardless of continued training—persists across both 125M and 350M model scales. Notably, scale is a conditional factor: French 350M required 14.9x MORE tokens to emerge than French 125M (60.9M vs 4.1M tokens).</p>
+<p><strong>350M results (inconclusive):</strong> In our 350M experiments, English grammar accuracy remains flat at 40% through 200k training steps. French reaches a maximum of 70% accuracy on the 10-probe set at 350M scale (compared to 100% at 125M). However, these results are confounded by batch size differences: 350M used batch=8 while 125M used batch=32, meaning 350M saw only 819M tokens (4x less than 125M's 3.3B tokens). French 350M received 4x the tokens that French 125M needed to emerge (197M) yet still did not reach 90%, suggesting scale may be counterproductive for morphologically rich languages. We are re-running 350M experiments to 3.3B tokens to enable fair comparison.</p>
 <p>Beyond binary accuracy, we measured the grammatical preference ratio (how strongly each model favors correct over incorrect continuations). French consistently shows a 15% higher ratio (1.24 vs 1.08 for English), indicating stronger internalization of grammatical constraints even on probes where both models achieve similar accuracy.</p>
 <h3 id="sh-cross-study-comparison-grammar-emergence-thresholds">4.5 Cross-Study Comparison: Grammar Emergence Thresholds</h3>
 <p>Our French model achieves 100% grammar probe accuracy at 197M tokens. How does this compare to published benchmarks for grammar emergence?</p>
@@ -568,14 +568,24 @@
 </thead>
 <tbody>
 <tr>
-<td>French 350M (step 200K)</td>
-<td>69.0</td>
+<td>French 125M (3B tokens)</td>
+<td>27</td>
 <td>100%</td>
 </tr>
 <tr>
-<td>English 350M (step 200K)</td>
-<td>84.1</td>
-<td>~60%</td>
+<td>English 125M (4.3B tokens)</td>
+<td>777</td>
+<td>40%</td>
+</tr>
+<tr>
+<td>French 350M (819M tokens)</td>
+<td>69</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>English 350M (819M tokens)</td>
+<td>84</td>
+<td>40%</td>
 </tr>
 <tr>
 <td>Rust-only 125M</td>
@@ -589,7 +599,7 @@
 </tr>
 </tbody>
 </table>
-<p>The 350M results are particularly striking: at step 200,000, the PPX gap has nearly converged (~1.2x ratio), yet the grammar gap persists (English fluctuates 40-80% while French maintains stable 100%). These results show that models can have similar perplexity with 40% accuracy difference (EN vs FR at 350M), or identical accuracy with 11x perplexity difference (Rust experiments).</p>
+<p>Perplexity and accuracy vary independently. French 125M achieves both low PPX (27) and 100% accuracy, while English 125M achieves neither (PPX 777, 40% accuracy) despite 22x more tokens than French needed. At 350M scale (819M tokens; confounded by the lower token budget relative to 125M's 3.3B tokens), English and French converge to similar perplexity (84 vs 69, ~1.2x ratio) while showing a 30% accuracy gap (70% vs 40%). Together with the Rust experiments (identical 86.7% probe accuracy with an 11x perplexity difference), these results demonstrate that perplexity improvements do not guarantee grammatical competence.</p>
 <p><strong>Primary determinant of perplexity: Distributional coherence</strong></p>
 <p>Perplexity measures how narrow the model’s prediction distribution is. French’s redundant agreement markers constrain predictions: if you see “les grandes,” the next word is likely feminine plural, dramatically narrowing the probability space. English’s implicit structure creates wider uncertainty across the vocabulary. Mixing languages (Rust+English) creates distributional confusion, scattering probability mass.</p>
 <p><strong>Primary determinant of accuracy: Morphological explicitness</strong></p>
@@ -632,23 +642,25 @@
 <p>French morphological agreement rules are structurally isomorphic to such axioms: they are binding IF-THEN constraints (IF noun is plural, THEN adjective must be plural) grammaticalized directly into the language. A French-trained model internalizes these constraints automatically during training; an English-trained model has no equivalent signal to extract. The axiomatic prompting results suggest these linguistic “built-in axioms” may be what enables French’s dramatic efficiency advantage.</p>
 <h3 id="sh-limitations">5.6 Limitations</h3>
 <ul>
-<li>Results at 125M and 350M scales; larger models may show different dynamics (though 350M confirms the pattern)</li>
+<li>Primary results are at 125M scale only; 350M experiments are confounded by batch size differences (819M vs 3.3B tokens)</li>
 <li>Only two natural languages tested (French, English); other morphologically rich languages (Russian, Arabic, Finnish) may show different patterns</li>
 <li>Tokenizer trained jointly; language-specific tokenizers might show different results</li>
+<li>350M batch size (8 vs 32) may affect learning dynamics beyond just total tokens</li>
 </ul>
 <h3 id="sh-future-work">5.7 Future Work</h3>
 <ul>
+<li><strong>Re-run 350M experiments to 3.3B tokens</strong> with batch=32 to enable fair comparison with 125M results; results will be published as an update to this paper</li>
 <li>Test additional morphologically rich languages (German, Russian, Arabic)</li>
 <li>Investigate why plural verb forms (parlent, mangent) show degradation after fine-tuning while singular forms are preserved</li>
 <li>Explore scale effects at larger model sizes to determine if the language-contingent pattern persists</li>
 </ul>
 <hr />
 <h2 id="sh-conclusion">6. Conclusion</h2>
-<p>We conducted a controlled ablation study testing whether the scaling hypothesis holds across languages with different morphological structures. Training identical transformers at both 125M and 350M scales on matched English and French corpora, we observed dramatically divergent learning trajectories: French achieved grammatical competence at 197M tokens (125M scale) and 60.9M tokens (350M scale), while English remained near chance level regardless of scale or training duration.</p>
-<p>Our completed 350M experiments reveal two additional findings:</p>
+<p>We conducted a controlled ablation study testing whether the scaling hypothesis holds across languages with different morphological structures. Training identical 125M transformers on matched English and French corpora, we observed dramatically divergent learning trajectories: French achieved grammatical competence (100% accuracy) at 197M tokens and maintained it through 3.3B tokens, while English remained at chance level (40%) throughout.</p>
+<p>Our key findings:</p>
 <ol type="1">
-<li><p><strong>PPX and accuracy are orthogonal</strong>: At step 200,000, the PPX gap has nearly converged (~1.2x ratio) while the grammar gap persists (English ~60% vs French 100%). This confirms that perplexity improvements do not translate to grammatical competence.</p></li>
-<li><p><strong>Scale is language-contingent</strong>: French 350M required 14.9x MORE tokens to emerge than French 125M (60.9M vs 4.1M tokens). For morphologically rich languages, larger models are less token-efficient. For English, scale may be the only path forward—but even 350M after 102M tokens showed only ~60% grammar accuracy.</p></li>
+<li><p><strong>PPX and accuracy are orthogonal</strong>: Extended English training reduced perplexity from 1340 to 777 (42% improvement) while grammar accuracy remained fixed at 40%. Perplexity improvements do not translate to grammatical competence.</p></li>
+<li><p><strong>350M results are inconclusive</strong>: Due to batch size constraints (batch=8 vs batch=32 for 125M), the 350M experiments trained on only 819M tokens compared to 125M's 3.3B tokens. French 350M reached only 70% accuracy despite receiving 4x the tokens that French 125M needed to emerge, suggesting scale may be counterproductive for morphologically rich languages. We are re-running 350M experiments to 3.3B tokens to enable fair comparison.</p></li>
 </ol>
 <p>These results confirm our pre-registered prediction that morphologically rich languages provide a denser learning signal for grammatical structure. The scaling hypothesis, derived almost entirely from English training, is language-contingent, not universal.</p>
 <p>This finding has immediate practical implications for multilingual model development and resource allocation. More fundamentally, it suggests that the compute requirements commonly cited for language model training are not intrinsic properties of the learning problem; they are artifacts of English’s morphological poverty.</p>
