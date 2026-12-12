@@ -49,7 +49,7 @@ Sub-items, in order:
 - **The Robot in the Dark** (foundational; manuscript in preparation): Every scientific instrument has an edge where the light runs out. The most consequential moments in science are not what happens inside the illuminated region but what happens at the boundary.
 - **Pre-registered scientific work** (empirical application): Four deposited preprints on cross-linguistic LLM training dynamics, plus the child-scale extension published in the Proceedings of the Second BabyLM Workshop at EMNLP 2026 (Oct 2026, DOI `10.18653/2026.babylm-main.30`).
 - **Honest Code and Open Honest** (operational application): Honest Code book + Honest framework + Honest audit + eight pre-registered studies.
-- **The Replicators** (metaphysical synthesis; in preparation): Many collaborative intelligences operating across substrates and time as the parsimonious account of complex emergent structure. Arises out of Robot's foundation + the empirical results + the philosophical structure (convergence-of-signals method, discount-bias diagnosis, silicon-vs-DNA parsimony argument).
+- **The Replicators** (metaphysical synthesis; in preparation): Many collaborative intelligences operating across substrates and time as the parsimonious account of complex emergent structure. Arises out of Robot's foundation + the empirical results + the philosophical structure (convergence-of-signals method, discredence-bias diagnosis, silicon-vs-DNA parsimony argument).
 
 #### 3. Books
 
@@ -161,7 +161,7 @@ This is the most important file. It will be the canonical machine-readable summa
 - All open source projects with URLs
 - Research projects with OSF links
 - Writing outlets with URLs
-- Key concepts associated with Adam (multi-collaborative intelligences, Language-Only Hypothesis, instrument-aware epistemology, convergence-of-signals method, discount-bias diagnosis, silicon-vs-DNA parsimony argument, Honest Code, DATAOS, DOM-as-state, ClearSignal)
+- Key concepts associated with Adam (multi-collaborative intelligences, Language-Only Hypothesis, instrument-aware epistemology, convergence-of-signals method, discredence-bias diagnosis, silicon-vs-DNA parsimony argument, Honest Code, DATAOS, DOM-as-state, ClearSignal)
 - Brief professional background
 
 ### Schema markup (in index.html)
