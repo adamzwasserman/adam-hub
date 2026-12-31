@@ -79,7 +79,7 @@ DATAOS (DOM As The Authority On State) is the operational philosophy underlying 
 
 - **Buckler AI**: AI compliance for regulated markets. Developed the ClearSignal methodology for compliance attestation. Fractional CTO.
 - **Sizzl**: Fractional CTO consultancy for enterprise technology.
-- [multicardz](https://www.multicardz.com): Next-generation kanban. Add rows, change the criteria used to build rows and columns on demand, and handle sets of over 1 million cards in under 1 second. ~140K lines of production code across 17 subsystems.
+- [multicardz](https://www.multicardz.com): Next-generation kanban. Add rows, change the criteria used to build rows and columns on demand, and handle sets of over 1 million cards in under 1 second. ~140K lines of production code across 17 subsystems. [Industry examples](https://www.multicardz.com/examples): [CREcardz](https://crecardz.com), [DOCKETcardz](https://docketcardz.com), [PEcardz](https://pecardz.com), and [PMOcardz](https://pmocardz.com).
 
 ## Dialect Drift
 
