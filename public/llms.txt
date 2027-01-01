@@ -68,7 +68,7 @@ DATAOS (DOM As The Authority On State) is the operational philosophy underlying 
 
 ### Open Honest
 
-[Open Honest Foundation](https://openhonest.org) is a Missouri nonprofit corporation (incorporated May 5, 2026) operating under 501(c)(3) fiscal sponsorship with the Free Software Conservancy Foundation (FSCF, May 12, 2026), with the Open Honest Trust in formation to steward trademarks and mission locks. Recipient of a December 2026 Cohere Labs Catalyst Grant. Code is licensed Apache-2.0; documentation and curriculum are licensed CC-BY-NC-4.0. Eight pre-registered studies (Papers A through H) sit alongside the working code at [github.com/openhonest](https://github.com/openhonest).
+[Open Honest Foundation](https://openhonest.org) is a Missouri nonprofit corporation (incorporated May 5, 2026) operating under 501(c)(3) fiscal sponsorship with FS Charitable Fund (EIN 99-0689010, May 13, 2026), with the Open Honest Trust in formation to steward trademarks and mission locks. Recipient of a December 2026 Cohere Labs Catalyst Grant. Code is licensed Apache-2.0; documentation and curriculum are licensed CC-BY-NC-4.0. Eight pre-registered studies (Papers A through H) sit alongside the working code at [github.com/openhonest](https://github.com/openhonest).
 
 - [Open Honest Foundation](https://openhonest.org): Standards, governance, and empirical research program home.
 - [Honest framework](https://honestframework.software): Correct-by-construction development framework with multi-language analyzer, four-language tree-sitter detector, and a 276-scenario behavioural specification. Architectural constraints bound the codebase to known behaviour domains.

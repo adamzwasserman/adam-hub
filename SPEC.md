@@ -93,7 +93,7 @@ Two parallel sub-groupings.
 
 multicardz is a wordmark — always lowercase 'm'.
 
-**Open Honest** (Open Honest Foundation, Missouri nonprofit incorporated May 5, 2026; FSCF 501(c)(3) fiscal sponsorship May 12, 2026; Open Honest Trust in formation):
+**Open Honest** (Open Honest Foundation, Missouri nonprofit incorporated May 5, 2026; FS Charitable Fund (EIN 99-0689010) 501(c)(3) fiscal sponsorship May 13, 2026; Open Honest Trust in formation):
 
 | Project | What it does | Link |
 |---------|-------------|------|
